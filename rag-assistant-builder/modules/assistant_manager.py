@@ -1,12 +1,14 @@
 from pathlib import Path
 import streamlit as st
-import os
+import streamlit.components.v1 as components
+
 
 def render():
     if "assistant_config" not in st.session_state:
         st.session_state.assistant_config = {
             "title": "My Assistant",
             "welcome_message": "Hello! How can I help you today?",
+            "instructions": "",
             "background_type": None,
             "background_path": None
         }
@@ -23,6 +25,13 @@ def render():
     st.text_area("Welcome Message", value=st.session_state.assistant_config["welcome_message"],
                  key="welcome_input", on_change=lambda: st.session_state.assistant_config.update(
                      {"welcome_message": st.session_state.welcome_input}
+                 ))
+
+    # Instructions (Prompt Behavior)
+    st.text_area("Assistant Instructions (e.g., tone, language, personality)",
+                 value=st.session_state.assistant_config["instructions"],
+                 key="instructions_input", on_change=lambda: st.session_state.assistant_config.update(
+                     {"instructions": st.session_state.instructions_input}
                  ))
 
     # Background Type Selection
@@ -51,6 +60,7 @@ def render():
     st.subheader("🔍 Preview")
     st.markdown(f"### {st.session_state.assistant_config['title']}")
     st.markdown(f"{st.session_state.assistant_config['welcome_message']}")
+    st.markdown(f"*Prompt Instructions:* _{st.session_state.assistant_config['instructions']}_")
 
     bg_path = st.session_state.assistant_config.get("background_path")
     if bg_path:
