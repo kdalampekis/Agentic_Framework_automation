@@ -55,7 +55,9 @@ def render():
         st.checkbox("Expand Query with Synonyms", value=config["expand_query"], key="expand_query")
 
         st.markdown("### 🧠 Advanced Retrieval Controls")
-        st.checkbox("Compress Long Contexts (summarize if > 16k tokens)", value=config["compress_context"], key="compress_context")
+        st.checkbox("🧵 Compress Long Context if too big", value=config["compress_context"], key="compress_context")
+        st.slider("🧵 Max Context Tokens", min_value=2000, max_value=32000, value=config["max_context_tokens"],
+                  key="max_context_tokens")
         st.multiselect("Target Indexes to Search", options=[], default=config["target_indexes"], key="target_indexes")
         st.checkbox("Summarize Results on Hover", value=config["summarize_chunks"], key="summarize_chunks")
 

@@ -29,9 +29,9 @@ class FileHandler:
                     page_text = page.extract_text() or ""
                     if len(page_text.strip()) < 100 or page_text.count(" ") < 10:
                         ocr_text = pytesseract.image_to_string(images[i])
-                        text += ocr_text + "\\n"
+                        text += ocr_text + "\n"
                     else:
-                        text += page_text + "\\n"
+                        text += page_text + "\n"
         except Exception as e:
             text += f"[Error extracting PDF: {e}]"
         return text
@@ -39,7 +39,7 @@ class FileHandler:
     def extract_text_from_docx(self, file_path):
         try:
             doc = Document(file_path)
-            return "\\n".join([para.text for para in doc.paragraphs])
+            return "\n".join([para.text for para in doc.paragraphs])
         except Exception as e:
             return f"[Error extracting DOCX: {e}]"
 
@@ -49,8 +49,8 @@ class FileHandler:
             text = ""
             for sheet_name, df in dfs.items():
                 row_strings = df.astype(str).apply(lambda row: ' | '.join(row), axis=1)
-                text += f"--- Sheet: {sheet_name} ---\\n"
-                text += row_strings.str.cat(sep='\\n') + "\\n"
+                text += f"--- Sheet: {sheet_name} ---\n"
+                text += row_strings.str.cat(sep='\n') + "\n"
             return text
         except Exception as e:
             return f"[Error extracting XLSX: {e}]"
@@ -92,6 +92,7 @@ def render():
         index_name = st.text_input("Index Name", value=st.session_state.vector_index_name)
         st.session_state.vector_index_name = index_name
 
+
     with st.expander("🏷️ Step 2: Define Metadata Schema", expanded=True):
         if "schema_fields" not in st.session_state:
             st.session_state.schema_fields = []
@@ -124,14 +125,25 @@ def render():
             raw_text = fh.extract(uploaded)
             st.text_area("Preview Extracted Text", value=raw_text[:3000], height=250)
 
-            st.markdown("### ✍️ Enter Metadata for this File")
+            st.radio("Metadata Mode", ["Manual", "Auto-Infer"], key="metadata_mode")
+
             metadata_values = {}
             all_filled = True
-            for field in st.session_state.schema_fields:
-                val = st.text_input(f"{field}", key=f"meta_{field}")
-                metadata_values[field] = val
-                if not val.strip():
-                    all_filled = False
+
+            if st.session_state.metadata_mode == "Manual":
+                st.markdown("### ✍️ Enter Metadata for this File")
+                for field in st.session_state.schema_fields:
+                    val = st.text_input(f"{field}", key=f"meta_{field}")
+                    metadata_values[field] = val
+                    if not val.strip():
+                        all_filled = False
+            else:
+                st.markdown("### 🤖 Inferred Metadata")
+                from modules.auto_metadata import infer_metadata
+                inferred = infer_metadata(raw_text)
+                for key, val in inferred.items():
+                    st.text_input(f"{key}", value=val, disabled=True)
+                    metadata_values[key] = val
 
             # Optional fields
             st.markdown("### 🔽 Optional Metadata")
@@ -145,6 +157,9 @@ def render():
                 metadata_values["published_date"] = str(publish_date)
             if tags:
                 metadata_values["tags"] = tags
+
+            # 🔐 Access Control
+            metadata_values["access_level"] = st.session_state.get("access_level", "public")
 
             if not st.session_state.schema_fields:
                 st.warning("⚠️ Define metadata schema above before indexing.")

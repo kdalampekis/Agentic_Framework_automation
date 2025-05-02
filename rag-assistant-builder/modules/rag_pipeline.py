@@ -100,6 +100,12 @@ class RAGPipeline:
                 source["metadata"] = meta
                 source["_score"] = hit.get("_score", 1.0)
 
+                access_level = meta.get("access_level", "public")
+                user_role = st.session_state.get("user_access_level", "public")
+
+                if access_level != user_role:
+                    continue
+
                 if source["_score"] >= similarity_threshold:
                     all_results.append(source)
 

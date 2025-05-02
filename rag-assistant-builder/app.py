@@ -44,6 +44,7 @@ elif page == "🧠 Model Settings":
 
 elif page == "💬 Chat Assistant":
     st.title("💬 Chat with Your Assistant")
+    st.sidebar.selectbox("🔐 User Role", ["public", "internal", "admin"], key="user_access_level")
 
     embedder = Embedder()
     pipeline = RAGPipeline(
@@ -71,7 +72,14 @@ elif page == "💬 Chat Assistant":
                     preview += f"\\n📝 **Summary:** {summary}"
                 context_blocks.append(f"{preview}\\n{r['text']}")
 
+            # 🧵 Join and compress context if needed
             context = "\\n\\n---\\n\\n".join(context_blocks)
+            compress_enabled = st.session_state.retrieval_config.get("compress_context", False)
+            max_tokens = st.session_state.retrieval_config.get("max_context_tokens", 16000)
+            if compress_enabled and len(context.split()) > max_tokens:
+                from modules.summarizer import summarize_text
+                st.info("⚠️ Compressing long context...")
+                context = summarize_text(context)
 
             # Grab query type + prompt style
             query_type = st.session_state.get("query_type", "fact")

@@ -1,4 +1,5 @@
 import streamlit as st
+from modules.feedback_logger import log_feedback
 
 def render_feedback(question: str, response: str):
     st.markdown("### 📝 Feedback on the Response")
@@ -15,11 +16,17 @@ def render_feedback(question: str, response: str):
     comment = st.text_input("Optional Comment", key=f"feedback_comment_{question}")
 
     if up or down:
+        thumb = "up" if up else "down"
         entry = {
             "question": question,
             "response": response,
-            "thumb": "up" if up else "down",
+            "thumb": thumb,
             "comment": comment
         }
         st.session_state.feedback_log.append(entry)
+
+        # Log to file
+        user_role = st.session_state.get("user_access_level", "public")
+        log_feedback(question, response, thumb, comment, user_role)
+
         st.success("✅ Feedback submitted.")
