@@ -21,7 +21,18 @@ class Embedder:
     def process_document(self, text: str, metadata: Dict) -> List[Dict]:
         chunks = self.chunk_text(text)
         embedded = self.embed_chunks(chunks)
-        # Add metadata to each chunk
         for item in embedded:
             item["metadata"] = metadata
+        return embedded
+
+    def process_document_with_link(self, text: str, metadata: Dict, doc_id: str, filename: str) -> List[Dict]:
+        chunks = self.chunk_text(text)
+        embedded = self.embed_chunks(chunks)
+        for i, item in enumerate(embedded):
+            item["metadata"] = {
+                **metadata,
+                "doc_id": doc_id,
+                "title": filename,
+                "chunk_index": i + 1
+            }
         return embedded
