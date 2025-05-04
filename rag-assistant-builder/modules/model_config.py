@@ -6,11 +6,15 @@ from modules.watsonx_config import get_generation_models
 
 def render():
     st.subheader("🧠 Model & Retrieval Configuration")
+    model_choices = get_generation_models()
 
+    print(model_choices)
     with st.form("model_config_form"):
         st.selectbox("Embedding Model", ["MiniLM (default)", "BGE", "OpenAI"], key="embedding_model")
-        # model_choices = get_generation_models()
-        # st.selectbox("Text Generation Model", model_choices, key="gen_model")
+        if not model_choices:
+            st.warning("⚠️ No models available. Check API key or Watsonx permissions.")
+        else:
+            st.selectbox("Text Generation Model", model_choices, key="gen_model", index=0)
         st.slider("Top K (retrieval count)", 1, 20, 5, 1, key="top_k")
         st.slider("Max Tokens", 100, 2000, 800, 50, key="max_tokens")
         st.slider("Temperature", 0.0, 1.5, 0.7, 0.1, key="temperature")

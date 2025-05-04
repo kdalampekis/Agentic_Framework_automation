@@ -22,7 +22,8 @@ def render():
             "compress_context": False,
             "prompt_style": "default",
             "target_indexes": [],
-            "summarize_chunks": False
+            "summarize_chunks": False,
+            "max_context_tokens": 8000
         }
 
     config = st.session_state.retrieval_config
