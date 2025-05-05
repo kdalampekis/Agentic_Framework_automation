@@ -2,6 +2,8 @@ import sqlite3
 import bcrypt
 from datetime import datetime
 import os
+import json
+
 
 DB_PATH = "data/assistant_feedback.db"
 
@@ -87,8 +89,36 @@ def set_user_vector_index(user_id: int, index_name: str):
     conn.commit()
     conn.close()
 
+def add_metadata_column_if_missing():
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("PRAGMA table_info(users)")
+    columns = [row[1] for row in c.fetchall()]
+    if "metadata_schema" not in columns:
+        c.execute("ALTER TABLE users ADD COLUMN metadata_schema TEXT")
+    conn.commit()
+    conn.close()
+
+
+def set_user_metadata_schema(user_id: int, schema_fields: list):
+    schema_json = json.dumps(schema_fields)
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("UPDATE users SET metadata_schema = ? WHERE id = ?", (schema_json, user_id))
+    conn.commit()
+    conn.close()
+
+def get_user_metadata_schema(user_id: int) -> list:
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("SELECT metadata_schema FROM users WHERE id = ?", (user_id,))
+    result = c.fetchone()
+    conn.close()
+    return json.loads(result[0]) if result and result[0] else []
 
 def init_auth_db():
     create_user_table()
     add_index_column_if_missing()
+    add_metadata_column_if_missing()
+
 

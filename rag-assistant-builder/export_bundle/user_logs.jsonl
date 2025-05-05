@@ -1,0 +1,15 @@
+{"action": "login", "details": "User logged in", "timestamp": "2025-05-05T12:12:12.852738"}
+{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-05T12:13:43.601961"}
+{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-05T12:14:00.893380"}
+{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-05T12:14:09.915526"}
+{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-05T12:14:14.859826"}
+{"action": "file_uploaded", "details": "Uploaded file: WEF_Future_of_Travel_and_Tourism_2025.pdf", "timestamp": "2025-05-05T12:14:25.104476"}
+{"action": "file_uploaded", "details": "Uploaded file: WEF_Future_of_Travel_and_Tourism_2025.pdf", "timestamp": "2025-05-05T12:14:36.228925"}
+{"action": "file_uploaded", "details": "Uploaded file: WEF_Future_of_Travel_and_Tourism_2025.pdf", "timestamp": "2025-05-05T12:14:39.314909"}
+{"action": "file_uploaded", "details": "Uploaded file: WEF_Future_of_Travel_and_Tourism_2025.pdf", "timestamp": "2025-05-05T12:14:45.954955"}
+{"action": "assistant_created", "details": "Assistant initialized with model google/flan-t5-xl", "timestamp": "2025-05-05T12:15:49.323201"}
+{"action": "query_submitted", "details": "Tell me what is your job ?", "timestamp": "2025-05-05T12:16:10.376021"}
+{"action": "query_submitted", "details": "User asked: Tell me what is your job ?", "timestamp": "2025-05-05T12:16:10.378560"}
+{"action": "response_generated", "details": "Be accurate, clear, and structured.", "timestamp": "2025-05-05T12:16:11.743582"}
+{"action": "config_exported", "details": "User exported assistant configuration", "timestamp": "2025-05-05T12:18:29.952146"}
+{"action": "config_exported", "details": "User exported assistant configuration", "timestamp": "2025-05-05T12:18:33.311846"}

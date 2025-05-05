@@ -23,8 +23,13 @@ class AssistantAgent:
         self.schema_fields = st.session_state.get("schema_fields", [])
         self.access_level = st.session_state.get("user_access_level", "public")
 
+        # Optional branding / UI settings
+        self.assistant_title = st.session_state.get("assistant_title", "")
+        self.assistant_intro = st.session_state.get("assistant_intro", "")
+        self.background_url = st.session_state.get("background_url", "")
+
         # Watsonx model setup
-        self.model_id = st.session_state.get("gen_model_id")
+        self.model_id = st.session_state.get("gen_model_id") or "meta-llama/llama-4-scout-17b-16e-instruct"
         self.model_params = {
             "decoding_method": st.session_state.get("decoding_method", "greedy"),
             "max_new_tokens": st.session_state.get("max_tokens", 800),
@@ -53,37 +58,36 @@ class AssistantAgent:
         )
 
     def query(self, user_input: str) -> str:
-        # Get current chat history
         chat_history = st.session_state.get("chat_history", [])
         previous_turns = "\n".join([
             f"User: {msg['content']}" if msg['role'] == 'user' else f"Assistant: {msg['content']}"
-            for msg in chat_history[-5:]  # last 5 turns
+            for msg in chat_history[-5:]
         ])
         user_id = st.session_state.get("user_id", "anonymous")
         log_event(user_id, "query_submitted", f"User asked: {user_input}")
 
-        # Search relevant chunks
         chunks = self.pipeline.search(user_input, self.embedder)
         reranked = self.pipeline.rerank_results(chunks)
         context = "\n---\n".join([c["text"] for c in reranked[:5]])
+
+        # Prefix context with intro / branding
+        if self.assistant_intro:
+            context = f"{self.assistant_intro.strip()}\n\n---\n\n{context}"
 
         # Build prompt
         prompt = build_prompt(
             user_query=user_input,
             context=context,
-            instructions=st.session_state.get("instructions", ""),
+            instructions= st.session_state.get("instructions") or st.session_state.assistant_config.get("instructions", ""),
             chat_history=previous_turns,
             language=st.session_state.get("language", "English"),
             style=st.session_state.get("tone_style", "default"),
             query_type=st.session_state.get("query_type", "fact")
         )
 
-        # Stream tokens manually
-        # correct prompt is a string
         result = self.model.generate(prompt=prompt)
         full_response = result["results"][0]["generated_text"]
 
-        # Simulate streaming (optional)
         with st.chat_message("assistant"):
             message_placeholder = st.empty()
             current_output = ""
@@ -92,20 +96,19 @@ class AssistantAgent:
                 message_placeholder.markdown(current_output)
                 time.sleep(0.01)
 
-        # Log feedback and history
-        user_id = st.session_state.get("user_id", "anonymous")
         save_chat_history(user_id=user_id, role="user", message=user_input)
         save_chat_history(user_id=user_id, role="assistant", message=full_response)
 
         log_feedback(
             question=user_input,
             response=full_response,
-            thumb="",  # placeholder if no thumb was selected
+            thumb="",
             comment="",
             user_role=st.session_state.get("user_access_level", "public")
         )
 
         return full_response
+
 
 
 def create_agent() -> AssistantAgent:

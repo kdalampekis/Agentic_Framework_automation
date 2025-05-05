@@ -13,6 +13,8 @@ from modules.utils import upload_raw_file_to_elasticsearch
 from elasticsearch import Elasticsearch
 from datetime import date
 from modules.event_logger import log_event
+from modules.auth import set_user_metadata_schema
+
 
 
 # ✅ Add this:
@@ -105,6 +107,9 @@ def render():
         if st.button("➕ Add Metadata Field"):
             if new_field and new_field not in st.session_state.schema_fields:
                 st.session_state.schema_fields.append(new_field)
+                user_id = st.session_state.get("user_id", "anonymous")
+                # Save schema to DB when changed
+                set_user_metadata_schema(user_id, st.session_state.schema_fields)
 
         if st.session_state.schema_fields:
             st.markdown("#### Current Metadata Fields")
