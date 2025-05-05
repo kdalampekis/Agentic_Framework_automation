@@ -8,6 +8,7 @@ from modules.rag_pipeline import RAGPipeline
 from modules.embedder import Embedder
 from modules.feedback_logger import log_feedback
 from modules.feedback_db import save_chat_history
+from modules.auth import get_user_assistant_config
 import streamlit as st
 import time
 import os
@@ -18,17 +19,42 @@ load_dotenv()
 
 class AssistantAgent:
     def __init__(self):
+        user_id = st.session_state.get("user_id", "anonymous")
+
+        # Load assistant config from DB
+        db_config = get_user_assistant_config(user_id) or {}
+
+        # Default fallback config
+        default_config = {
+            "title": "My Assistant",
+            "welcome_message": "Hello! How can I help you today?",
+            "instructions": "",
+            "background_type": None,
+            "background_path": None
+        }
+
+        # Merge DB config with defaults
+        merged_config = {**default_config, **db_config}
+
+        # Store in session state
+        st.session_state.assistant_config = merged_config
+
+        # Flatten config into keys for easy access
+        st.session_state["assistant_title"] = merged_config["title"]
+        st.session_state["assistant_intro"] = merged_config["welcome_message"]
+        st.session_state["instructions"] = merged_config["instructions"]
+        st.session_state["background_type"] = merged_config["background_type"]
+        st.session_state["background_url"] = merged_config["background_path"]
+
         self.vector_index = st.session_state.get("vector_index_name")
         self.retrieval_cfg = st.session_state.get("retrieval_config", {})
         self.schema_fields = st.session_state.get("schema_fields", [])
         self.access_level = st.session_state.get("user_access_level", "public")
 
-        # Optional branding / UI settings
-        self.assistant_title = st.session_state.get("assistant_title", "")
-        self.assistant_intro = st.session_state.get("assistant_intro", "")
-        self.background_url = st.session_state.get("background_url", "")
+        self.assistant_title = st.session_state["assistant_title"]
+        self.assistant_intro = st.session_state["assistant_intro"]
+        self.background_url = st.session_state["background_url"]
 
-        # Watsonx model setup
         self.model_id = st.session_state.get("gen_model_id") or "meta-llama/llama-4-scout-17b-16e-instruct"
         self.model_params = {
             "decoding_method": st.session_state.get("decoding_method", "greedy"),
@@ -39,6 +65,7 @@ class AssistantAgent:
             "repetition_penalty": 1.2,
             "stop_sequences": []
         }
+
         self.model = Model(
             model_id=self.model_id,
             params=self.model_params,
@@ -74,11 +101,10 @@ class AssistantAgent:
         if self.assistant_intro:
             context = f"{self.assistant_intro.strip()}\n\n---\n\n{context}"
 
-        # Build prompt
         prompt = build_prompt(
             user_query=user_input,
             context=context,
-            instructions= st.session_state.get("instructions") or st.session_state.assistant_config.get("instructions", ""),
+            instructions=st.session_state.get("instructions", ""),
             chat_history=previous_turns,
             language=st.session_state.get("language", "English"),
             style=st.session_state.get("tone_style", "default"),
@@ -110,10 +136,5 @@ class AssistantAgent:
         return full_response
 
 
-
 def create_agent() -> AssistantAgent:
-    """
-    Factory function to initialize and return an AssistantAgent.
-    Useful for swapping agent types dynamically in the future.
-    """
     return AssistantAgent()

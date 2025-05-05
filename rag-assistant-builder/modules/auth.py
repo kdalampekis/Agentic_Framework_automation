@@ -3,6 +3,7 @@ import bcrypt
 from datetime import datetime
 import os
 import json
+import base64
 
 
 DB_PATH = "data/assistant_feedback.db"
@@ -116,9 +117,128 @@ def get_user_metadata_schema(user_id: int) -> list:
     conn.close()
     return json.loads(result[0]) if result and result[0] else []
 
+
+def add_config_column_if_missing():
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("PRAGMA table_info(users)")
+    columns = [row[1] for row in c.fetchall()]
+    if "assistant_config" not in columns:
+        c.execute("ALTER TABLE users ADD COLUMN assistant_config TEXT")
+    conn.commit()
+    conn.close()
+
+
+def save_assistant_config(user_id, config_dict):
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("UPDATE users SET assistant_config = ? WHERE id = ?", (json.dumps(config_dict), user_id))
+    conn.commit()
+    conn.close()
+
+
+def set_user_assistant_config(user_id: int, config: dict):
+    """
+    Stores the assistant configuration dictionary as a JSON string in the DB.
+    """
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("UPDATE users SET assistant_config = ? WHERE id = ?", (json.dumps(config), user_id))
+    conn.commit()
+    conn.close()
+
+
+def get_user_assistant_config(user_id: int):
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("SELECT assistant_config FROM users WHERE id = ?", (user_id,))
+    result = c.fetchone()
+    conn.close()
+    if result and result[0]:
+        try:
+            return json.loads(result[0])
+        except json.JSONDecodeError:
+            return {}
+    return {}
+
+def add_background_columns_if_missing():
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("PRAGMA table_info(users)")
+    columns = [row[1] for row in c.fetchall()]
+    if "background_type" not in columns:
+        c.execute("ALTER TABLE users ADD COLUMN background_type TEXT")
+    if "background_file" not in columns:
+        c.execute("ALTER TABLE users ADD COLUMN background_file TEXT")
+    conn.commit()
+    conn.close()
+
+def set_user_background_file(user_id: int, file_bytes: bytes, file_type: str):
+    base64_data = base64.b64encode(file_bytes).decode("utf-8")
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("UPDATE users SET background_type = ?, background_file = ? WHERE id = ?", (file_type, base64_data, user_id))
+    conn.commit()
+    conn.close()
+
+
+def get_user_background(user_id: int):
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("SELECT background_type, background_file FROM users WHERE id = ?", (user_id,))
+    result = c.fetchone()
+    conn.close()
+    if result and result[0] and result[1]:
+        return {"type": result[0], "data": result[1]}
+    return None
+
+
+def add_logo_column_if_missing():
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("PRAGMA table_info(users)")
+    columns = [row[1] for row in c.fetchall()]
+    if "logo_file" not in columns:
+        c.execute("ALTER TABLE users ADD COLUMN logo_file TEXT")
+    conn.commit()
+    conn.close()
+
+
+def set_user_logo_file(user_id: int, file_bytes: bytes, file_mime_type: str):
+    """
+    Store the logo file (as base64) and mime type in the DB.
+    """
+    encoded = base64.b64encode(file_bytes).decode("utf-8")
+    payload = {
+        "mime_type": file_mime_type,
+        "data": encoded
+    }
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("UPDATE users SET logo_file = ? WHERE id = ?", (json.dumps(payload), user_id))
+    conn.commit()
+    conn.close()
+
+
+def get_user_logo_file(user_id: int):
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("SELECT logo_file FROM users WHERE id = ?", (user_id,))
+    result = c.fetchone()
+    conn.close()
+    if result and result[0]:
+        try:
+            return json.loads(result[0])
+        except json.JSONDecodeError:
+            return None
+    return None
+
 def init_auth_db():
     create_user_table()
     add_index_column_if_missing()
     add_metadata_column_if_missing()
+    add_config_column_if_missing()
+    add_background_columns_if_missing()
+    add_logo_column_if_missing()
 
 
