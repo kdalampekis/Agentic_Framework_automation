@@ -1,11 +1,8 @@
-import os
 import json
-from ibm_watsonx_ai import APIClient, Credentials
 
 def get_generation_models():
     try:
         path = "cached_models.json"
-
 
         # Step 2: Load from cache
         with open(path, "r") as f:

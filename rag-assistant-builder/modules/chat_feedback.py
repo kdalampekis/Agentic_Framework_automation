@@ -1,5 +1,6 @@
 import streamlit as st
 from modules.feedback_logger import log_feedback
+from modules.feedback_db import save_feedback_to_db, save_chat_history
 
 def render_feedback(question: str, response: str):
     st.markdown("### 📝 Feedback on the Response")
@@ -25,8 +26,24 @@ def render_feedback(question: str, response: str):
         }
         st.session_state.feedback_log.append(entry)
 
-        # Log to file
+        user_id = st.session_state.get("user_id", "anonymous")
         user_role = st.session_state.get("user_access_level", "public")
+
+        # Log to JSONL file (legacy logger)
         log_feedback(question, response, thumb, comment, user_role)
+
+        # Log to SQLite DB
+        save_feedback_to_db(
+            user_id=user_id,
+            query=question,
+            response=response,
+            thumbs=thumb,
+            comment=comment,
+            metadata=user_role
+        )
+
+        # Log chat turns to history table
+        save_chat_history(user_id=user_id, role="user", message=question)
+        save_chat_history(user_id=user_id, role="assistant", message=response)
 
         st.success("✅ Feedback submitted.")

@@ -1,7 +1,7 @@
 {
   "title": "My Assistant",
-  "welcome_message": "Hello! How can I help you today?",
-  "instructions": "",
+  "welcome_message": "Hello! My name is kostas how can i help you today?",
+  "instructions": "You are an agent used to answer question in Greek Language only ",
   "background_type": "Image",
-  "background_path": null
+  "background_path": "assets/Marketing_Greece.png"
 }

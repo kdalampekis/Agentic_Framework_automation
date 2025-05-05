@@ -1,20 +1,33 @@
-# Create UI controls for model settings in a reusable module: model_config.py
-
+import json
+import os
 import streamlit as st
-from modules.watsonx_config import get_generation_models
 
+CACHED_MODEL_PATH = "cached_models.json"
 
 def render():
     st.subheader("🧠 Model & Retrieval Configuration")
-    model_choices = get_generation_models()
 
-    print(model_choices)
+    # Load cached models
+    if not os.path.exists(CACHED_MODEL_PATH):
+        st.error("❌ Missing cached model file.")
+        return
+
+    with open(CACHED_MODEL_PATH, "r") as f:
+        model_mapping = json.load(f)  # format: { "Flan T5 XL": "google/flan-t5-xl", ... }
+
+    model_names = list(model_mapping.keys())
+
     with st.form("model_config_form"):
         st.selectbox("Embedding Model", ["MiniLM (default)", "BGE", "OpenAI"], key="embedding_model")
-        if not model_choices:
-            st.warning("⚠️ No models available. Check API key or Watsonx permissions.")
+
+        if not model_names:
+            st.warning("⚠️ No models available.")
         else:
-            st.selectbox("Text Generation Model", model_choices, key="gen_model", index=0)
+            selected_name = st.selectbox("Text Generation Model", model_names, key="gen_model")
+            selected_model_id = model_mapping[selected_name]
+            st.session_state["gen_model_id"] = selected_model_id  # ✅ Correctly store model ID only
+
+        # Other config sliders...
         st.slider("Top K (retrieval count)", 1, 20, 5, 1, key="top_k")
         st.slider("Max Tokens", 100, 2000, 800, 50, key="max_tokens")
         st.slider("Temperature", 0.0, 1.5, 0.7, 0.1, key="temperature")
@@ -23,16 +36,9 @@ def render():
         st.checkbox("Boost on Metadata (Policy / Section)", value=True, key="boost_metadata")
 
         st.markdown("### 💡 QnA Prompt Examples")
-        st.text_area(
-            "Add QnA examples...",
-            key="qna_examples",
-            placeholder="""Q: What is covered in the Gold plan?
-        A: The Gold plan includes...
-
-        Q: How do I file a claim?
-        A: Visit our portal and upload your documents."""
-        )
+        st.text_area("Add QnA examples...", key="qna_examples", placeholder="""Q: What is covered in the Gold plan?
+A: The Gold plan includes...""")
 
         submitted = st.form_submit_button("Save Configuration")
         if submitted:
-            st.success("✅ Model settings saved to session.")
+            st.success(f"✅ Model `{selected_model_id}` saved to session.")

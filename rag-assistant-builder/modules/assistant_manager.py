@@ -66,7 +66,7 @@ def render():
     if bg_path:
         bg_type = st.session_state.assistant_config["background_type"]
         if bg_type == "Image":
-            st.image(bg_path, use_column_width=True)
+            st.image(bg_path, use_container_width=True)
         elif bg_type == "Video":
             st.video(bg_path)
         elif bg_type == "HTML":
