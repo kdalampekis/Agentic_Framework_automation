@@ -62,5 +62,33 @@ def get_user_by_id(user_id: int):
         return {"id": user[0], "name": user[1], "email": user[2], "role": user[3]}
     return None
 
+def add_index_column_if_missing():
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("PRAGMA table_info(users)")
+    columns = [row[1] for row in c.fetchall()]
+    if "vector_index" not in columns:
+        c.execute("ALTER TABLE users ADD COLUMN vector_index TEXT")
+    conn.commit()
+    conn.close()
+
+def get_user_vector_index(user_id: int) -> str:
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("SELECT vector_index FROM users WHERE id = ?", (user_id,))
+    result = c.fetchone()
+    conn.close()
+    return result[0] if result else None
+
+def set_user_vector_index(user_id: int, index_name: str):
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("UPDATE users SET vector_index = ? WHERE id = ?", (index_name, user_id))
+    conn.commit()
+    conn.close()
+
+
 def init_auth_db():
     create_user_table()
+    add_index_column_if_missing()
+

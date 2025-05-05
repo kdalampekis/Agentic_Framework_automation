@@ -1,6 +1,8 @@
 import streamlit as st
 from modules.feedback_logger import log_feedback
 from modules.feedback_db import save_feedback_to_db, save_chat_history
+from modules.event_logger import log_event
+
 
 def render_feedback(question: str, response: str):
     st.markdown("### 📝 Feedback on the Response")
@@ -31,6 +33,7 @@ def render_feedback(question: str, response: str):
 
         # Log to JSONL file (legacy logger)
         log_feedback(question, response, thumb, comment, user_role)
+        log_event(user_id, "feedback_given", f"Feedback: {thumb} for Q: '{question}'")
 
         # Log to SQLite DB
         save_feedback_to_db(

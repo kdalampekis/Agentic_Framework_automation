@@ -5,6 +5,9 @@ from modules.feedback_db import init_db, save_chat_history
 from modules.auth import init_auth_db, authenticate_user, register_user, get_user_by_id
 import sqlite3
 from dotenv import load_dotenv
+from modules.event_logger import init_event_log_db
+from modules.event_logger import log_event
+
 
 
 # ----------------------------------------
@@ -26,6 +29,8 @@ load_dotenv()
 # ----------------------------------------
 init_db()
 init_auth_db()
+init_event_log_db()
+
 
 # ----------------------------------------
 # 🔐 Login or Sign-up UI
@@ -47,6 +52,7 @@ def login_ui():
                 st.session_state.user_id = user["id"]
                 st.session_state.user_name = user["name"]
                 st.session_state.user_access_level = user["role"]
+                log_event(user["id"], "login", f"{user['email']} logged in")
                 st.rerun()
             else:
                 st.error("❌ Invalid credentials")
@@ -69,6 +75,7 @@ if "user_id" not in st.session_state:
 # ----------------------------------------
 st.sidebar.title(f"🧠 Agent Platform | {st.session_state.get('user_name')}")
 if st.sidebar.button("🚪 Logout"):
+    log_event(st.session_state.get("user_id", "anonymous"), "logout", "User logged out")
     st.session_state.clear()
     st.rerun()
 
@@ -78,7 +85,7 @@ page = st.sidebar.radio("Navigate", [
     "🔍 Retrieval Settings",
     "🧠 Model Settings",
     "💬 Chat Assistant",
-    "⚙️ Global Settings",
+    "📦 Export Assistant Bundles",
     "📊 Admin Dashboard" if st.session_state.get("user_access_level") == "admin" else ""
 ])
 
@@ -108,6 +115,9 @@ elif page == "💬 Chat Assistant":
     # Initialize AssistantAgent
     if "agent" not in st.session_state:
         st.session_state.agent = create_agent()
+        user_id = st.session_state.get("user_id", "anonymous")
+        log_event(user_id, "assistant_created",
+                  f"Assistant initialized with model {st.session_state.get('gen_model_id')}")
 
     user_input = st.chat_input("Ask me anything...")
     if user_input:
@@ -142,7 +152,7 @@ elif page == "💬 Chat Assistant":
     for msg in st.session_state.get("chat_history", []):
         st.chat_message(msg["role"]).markdown(msg["content"])
 
-elif page == "⚙️ Global Settings":
+elif page == "📦 Export Assistant Bundles":
     st.title("⚙️ Platform Configurations")
     config.export_assistant_config()
 

@@ -12,6 +12,7 @@ import streamlit as st
 import time
 import os
 from dotenv import load_dotenv
+from modules.event_logger import log_event
 
 load_dotenv()
 
@@ -58,6 +59,8 @@ class AssistantAgent:
             f"User: {msg['content']}" if msg['role'] == 'user' else f"Assistant: {msg['content']}"
             for msg in chat_history[-5:]  # last 5 turns
         ])
+        user_id = st.session_state.get("user_id", "anonymous")
+        log_event(user_id, "query_submitted", f"User asked: {user_input}")
 
         # Search relevant chunks
         chunks = self.pipeline.search(user_input, self.embedder)

@@ -12,6 +12,11 @@ from modules.embedder import Embedder
 from modules.utils import upload_raw_file_to_elasticsearch
 from elasticsearch import Elasticsearch
 from datetime import date
+from modules.event_logger import log_event
+
+
+# ✅ Add this:
+from modules.auth import set_user_vector_index
 
 nltk.download("punkt")
 
@@ -92,7 +97,6 @@ def render():
         index_name = st.text_input("Index Name", value=st.session_state.vector_index_name)
         st.session_state.vector_index_name = index_name
 
-
     with st.expander("🏷️ Step 2: Define Metadata Schema", expanded=True):
         if "schema_fields" not in st.session_state:
             st.session_state.schema_fields = []
@@ -122,6 +126,9 @@ def render():
 
         if uploaded:
             st.success(f"✅ File '{uploaded.name}' uploaded successfully.")
+            user_id = st.session_state.get("user_id", "anonymous")
+            log_event(user_id, "file_uploaded", f"Uploaded file: {uploaded.name}")
+
             raw_text = fh.extract(uploaded)
             st.text_area("Preview Extracted Text", value=raw_text[:3000], height=250)
 
@@ -188,3 +195,13 @@ def render():
                     es_client.index(index=st.session_state.vector_index_name, id=f"{doc_id}_{i}", document=chunk)
 
                 st.success("🎉 File and its vector chunks indexed successfully!")
+                log_event(user_id, "document_indexed",
+                          f"Indexed file: {uploaded.name} into {st.session_state.vector_index_name}")
+
+                # ✅ Save the vector index to user's DB record
+                user_id = st.session_state.get("user_id")
+                if user_id:
+                    set_user_vector_index(user_id, st.session_state.vector_index_name)
+                    st.info(f"🔐 Index `{st.session_state.vector_index_name}` saved to your user profile.")
+                else:
+                    st.warning("⚠️ Could not associate index with user — please log in first.")
