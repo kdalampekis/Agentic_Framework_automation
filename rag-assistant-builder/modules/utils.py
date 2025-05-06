@@ -7,14 +7,28 @@ from pathlib import Path
 from slugify import slugify
 from elasticsearch import Elasticsearch
 
-def simulate_typing(response_text: str, delay: float = 0.02):
+def simulate_typing(response_text: str, delay: float = 0.02, font_color: str = "#000000", font_family: str = "Sans-serif"):
     output = ""
     placeholder = st.empty()
     for char in response_text:
         output += char
-        placeholder.markdown(f'<div style="padding:10px; background-color:#f0f0f0; border-radius:10px;">{output}</div>', unsafe_allow_html=True)
+        placeholder.markdown(
+            f'''
+            <div style="
+                padding: 10px;
+                background-color: #f0f0f0;
+                border-radius: 10px;
+                color: {font_color};
+                font-family: {font_family};
+            ">
+                {output}
+            </div>
+            ''',
+            unsafe_allow_html=True
+        )
         time.sleep(delay)
     return output
+
 
 
 

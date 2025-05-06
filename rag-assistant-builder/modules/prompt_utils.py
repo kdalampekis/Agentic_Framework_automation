@@ -1,11 +1,13 @@
 import streamlit as st
+from langdetect import detect
+
 
 def build_prompt(
     user_query: str,
     context: str,
     chat_history: str = "",
     instructions: str = "",
-    language: str = "English",
+    language: str = "",
     style: str = "default",
     query_type: str = "fact"
 ) -> str:
@@ -30,11 +32,22 @@ def build_prompt(
 
     tone = tone_instructions.get(style, tone_instructions["default"])
 
+    # 🔍 Detect language if not set
+    if not language or language == "auto":
+        try:
+            language = detect(user_query)
+        except Exception:
+            language = "English"
+
     # Few-shot QnA examples
     examples = st.session_state.get("qna_examples", "").strip()
     example_block = f"Few-shot Examples:\n{examples}\n\n" if examples else ""
 
-    # Build prompt
+    # Ensure context is not empty (retrieved info)
+    if not context.strip():
+        context = "No relevant information was found in the knowledge base."
+
+    # 🧠 Build prompt
     prompt = f"""
 Assistant Instructions:
 {tone}

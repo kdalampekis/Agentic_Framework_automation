@@ -10,7 +10,7 @@ from modules.auth import (
     get_user_retrieval_config
 )
 import streamlit as st
-import time
+from modules.utils import simulate_typing
 import os
 from dotenv import load_dotenv
 from modules.event_logger import log_event
@@ -40,6 +40,10 @@ class AssistantAgent:
         self.assistant_title = branding_config["title"]
         self.assistant_intro = branding_config["welcome_message"]
         self.background_url = branding_config["background_path"]
+        self.font_color = branding_config["font_color"]
+        self.font_style = branding_config["font_style"]
+
+
 
         # --- Retrieval Config ---
         self.retrieval_cfg = get_user_retrieval_config(user_id) or {}
@@ -119,12 +123,9 @@ class AssistantAgent:
         full_response = result["results"][0]["generated_text"]
 
         with st.chat_message("assistant"):
-            message_placeholder = st.empty()
-            current_output = ""
-            for char in full_response:
-                current_output += char
-                message_placeholder.markdown(current_output)
-                time.sleep(0.01)
+            font_color = st.session_state.get("#000000")
+            font_family = st.session_state.get("font_style", "Sans-serif")
+            simulate_typing(full_response, font_color=font_color, font_family=font_family)
 
         save_chat_history(user_id=user_id, role="user", message=user_input)
         save_chat_history(user_id=user_id, role="assistant", message=full_response)

@@ -115,8 +115,7 @@ def render():
                 with col2:
                     if st.button("🗑 Remove", key=f"remove_{i}"):
                         st.session_state.schema_fields.pop(i)
-                        st.experimental_rerun()
-
+                        st.rerun()
         if st.button("🧹 Reset All Fields"):
             st.session_state.schema_fields = []
 
