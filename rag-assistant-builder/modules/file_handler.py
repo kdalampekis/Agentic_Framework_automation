@@ -11,13 +11,8 @@ import nltk
 from modules.embedder import Embedder
 from modules.utils import upload_raw_file_to_elasticsearch
 from elasticsearch import Elasticsearch
-from datetime import date
 from modules.event_logger import log_event
 from modules.auth import set_user_metadata_schema
-
-
-
-# ✅ Add this:
 from modules.auth import set_user_vector_index
 
 nltk.download("punkt")
@@ -203,10 +198,19 @@ def render():
                 log_event(user_id, "document_indexed",
                           f"Indexed file: {uploaded.name} into {st.session_state.vector_index_name}")
 
-                # ✅ Save the vector index to user's DB record
+                # ✅ Save vector index to user's profile (append to list if new)
                 user_id = st.session_state.get("user_id")
+                from modules.auth import get_user_vector_indexes, set_user_vector_indexes
+
                 if user_id:
-                    set_user_vector_index(user_id, st.session_state.vector_index_name)
-                    st.info(f"🔐 Index `{st.session_state.vector_index_name}` saved to your user profile.")
+                    existing_indexes = get_user_vector_indexes(user_id) or []
+                    current_index = st.session_state.vector_index_name
+
+                    if current_index not in existing_indexes:
+                        updated_indexes = list(set(existing_indexes + [current_index]))
+                        set_user_vector_indexes(user_id, updated_indexes)
+                        st.success(f"📌 Index `{current_index}` added to your profile.")
+                    else:
+                        st.info(f"ℹ️ Index `{current_index}` already registered in your profile.")
                 else:
                     st.warning("⚠️ Could not associate index with user — please log in first.")

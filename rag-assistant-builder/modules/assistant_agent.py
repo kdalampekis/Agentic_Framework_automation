@@ -86,7 +86,7 @@ class AssistantAgent:
             es_host=os.getenv("ELASTICSEARCH_HOST"),
             es_user=os.getenv("ELASTICSEARCH_USERNAME"),
             es_password=os.getenv("ELASTICSEARCH_PASSWORD"),
-            target_indexes=target_indexes
+            target_indexes=self.retrieval_cfg.get("target_indexes", [self.vector_index])
         )
 
     def query(self, user_input: str) -> str:

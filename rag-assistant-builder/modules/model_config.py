@@ -59,7 +59,7 @@ def render():
 
         # Generation & Retrieval Parameters
         st.slider("Top K (retrieval count)", 1, 20, st.session_state.top_k, 1, key="top_k")
-        st.slider("Max Tokens", 100, 2000, st.session_state.max_tokens, 50, key="max_tokens")
+        st.slider("Max Tokens", 100, 2000, value=st.session_state.get("max_tokens", 800), step=50, key="max_tokens")
         st.slider("Temperature", 0.0, 1.5, st.session_state.temperature, 0.1, key="temperature")
         st.slider("Top-p (nucleus sampling)", 0.0, 1.0, st.session_state.top_p, 0.05, key="top_p")
         st.slider("Top-k Sampling", 0, 100, st.session_state.top_k_sample, 5, key="top_k_sample")

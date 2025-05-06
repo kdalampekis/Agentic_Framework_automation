@@ -1,20 +1,5 @@
 import streamlit as st
-from modules.auth import save_retrieval_config, get_user_retrieval_config
-
-import sqlite3
-
-def get_user_indexes(user_id: str):
-    try:
-        conn = sqlite3.connect("data/assistant_feedback.db")
-        cursor = conn.cursor()
-        cursor.execute("SELECT vector_index FROM users WHERE id = ?", (user_id,))
-        row = cursor.fetchone()
-        conn.close()
-        return [row[0]] if row and row[0] else []
-    except Exception as e:
-        st.warning(f"Failed to load user's index: {e}")
-        return []
-
+from modules.auth import save_retrieval_config, get_user_retrieval_config, get_user_vector_indexes
 
 def render():
     st.title("🔍 Retrieval Settings")
@@ -47,13 +32,11 @@ def render():
     db_config = get_user_retrieval_config(user_id) if user_id else {}
     merged_config = {**defaults, **db_config}
 
-    # Initialize session only once
     if "retrieval_config" not in st.session_state:
         st.session_state.retrieval_config = merged_config
 
     config = st.session_state.retrieval_config
-    user_id = st.session_state.get("user_id")
-    user_indexes = get_user_indexes(user_id)
+    user_indexes = get_user_vector_indexes(user_id) or []
 
     with st.form("retrieval_form"):
         st.markdown("### 🔗 Search Behavior")
@@ -81,12 +64,7 @@ def render():
         st.markdown("### 🧠 Advanced Retrieval Controls")
         st.checkbox("🧵 Compress Long Context if too big", value=config["compress_context"], key="compress_context")
         st.slider("🧵 Max Context Tokens", min_value=2000, max_value=32000, value=config["max_context_tokens"], key="max_context_tokens")
-        user_id = st.session_state.get("user_id")
-        user_indexes = get_user_indexes(user_id) if user_id else []
-        st.multiselect("Target Indexes to Search", options=user_indexes,
-                       default=config.get("target_indexes", user_indexes[:1]),  # default = first index
-                       key="target_indexes")
-
+        st.multiselect("Target Indexes to Search", options=user_indexes, default=config["target_indexes"], key="target_indexes")
         st.checkbox("Summarize Results on Hover", value=config["summarize_chunks"], key="summarize_chunks")
 
         st.markdown("### 🛠️ Developer Tools")

@@ -279,15 +279,41 @@ def get_user_retrieval_config(user_id: int):
     conn.close()
     return json.loads(row[0]) if row and row[0] else {}
 
+def set_user_vector_indexes(user_id: int, index_list: list):
+    conn = sqlite3.connect("data/assistant_feedback.db")
+    c = conn.cursor()
+    c.execute("UPDATE users SET vector_indexes = ? WHERE id = ?", (json.dumps(index_list), user_id))
+    conn.commit()
+    conn.close()
 
+def get_user_vector_indexes(user_id: int) -> list:
+    conn = sqlite3.connect("data/assistant_feedback.db")
+    c = conn.cursor()
+    c.execute("SELECT vector_indexes FROM users WHERE id = ?", (user_id,))
+    row = c.fetchone()
+    conn.close()
+    return json.loads(row[0]) if row and row[0] else []
 
 
 def init_auth_db():
-    create_user_table()
-    add_index_column_if_missing()
-    add_metadata_column_if_missing()
-    add_config_column_if_missing()
-    add_background_columns_if_missing()
-    add_logo_column_if_missing()
+    conn = sqlite3.connect("data/assistant_feedback.db")
+    c = conn.cursor()
+    c.execute("""
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT,
+        email TEXT UNIQUE,
+        password TEXT,
+        role TEXT DEFAULT 'public',
+        assistant_config TEXT,
+        model_config TEXT,
+        retrieval_config TEXT,
+        vector_index TEXT,
+        vector_indexes TEXT,  -- ✅ add this line
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+    """)
+    conn.commit()
+    conn.close()
 
 
