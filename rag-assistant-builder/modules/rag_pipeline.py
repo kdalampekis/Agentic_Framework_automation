@@ -17,14 +17,16 @@ def classify_query_type(query: str) -> str:
 
 
 class RAGPipeline:
-    def __init__(self, index_name: str, es_host: str, es_user: str, es_password: str):
+    def __init__(self, index_name: str, es_host: str, es_user: str, es_password: str, target_indexes=None):
         self.index_name = index_name
+        self.target_indexes = target_indexes or [index_name]
         self.client = Elasticsearch(
             es_host,
             basic_auth=(es_user, es_password),
             verify_certs=False,
             request_timeout=60
         )
+
 
     def index_chunks(self, docs: List[Dict]):
         for i, doc in enumerate(docs):
@@ -54,7 +56,7 @@ class RAGPipeline:
         filter_logic = cfg.get("metadata_filter_logic", "AND")
         semantic_filter = cfg.get("semantic_filter_term", "").lower()
         summarize = cfg.get("summarize_chunks", False)
-        indexes_to_search = cfg.get("target_indexes", [self.index_name])
+        indexes_to_search = self.target_indexes
 
         all_results = []
 

@@ -1,14 +1,14 @@
-from typing import List
-from langchain.schema import Document
-from langchain.vectorstores.elasticsearch import ElasticsearchStore
-from langchain.embeddings import HuggingFaceEmbeddings
 from ibm_watsonx_ai.foundation_models import Model
 from modules.prompt_utils import build_prompt
 from modules.rag_pipeline import RAGPipeline
 from modules.embedder import Embedder
 from modules.feedback_logger import log_feedback
 from modules.feedback_db import save_chat_history
-from modules.auth import get_user_assistant_config
+from modules.auth import (
+    get_user_assistant_config,
+    get_user_model_config,
+    get_user_retrieval_config
+)
 import streamlit as st
 import time
 import os
@@ -21,47 +21,45 @@ class AssistantAgent:
     def __init__(self):
         user_id = st.session_state.get("user_id", "anonymous")
 
-        # Load assistant config from DB
-        db_config = get_user_assistant_config(user_id) or {}
-
-        # Default fallback config
+        # --- Assistant Branding Config ---
         default_config = {
             "title": "My Assistant",
             "welcome_message": "Hello! How can I help you today?",
             "instructions": "",
             "background_type": None,
-            "background_path": None
+            "background_path": None,
+            "prompt_style": "default",
+            "language": "English"
         }
+        db_config = get_user_assistant_config(user_id) or {}
+        branding_config = {**default_config, **db_config}
+        st.session_state.assistant_config = branding_config
+        for k, v in branding_config.items():
+            st.session_state[k] = v
 
-        # Merge DB config with defaults
-        merged_config = {**default_config, **db_config}
+        self.assistant_title = branding_config["title"]
+        self.assistant_intro = branding_config["welcome_message"]
+        self.background_url = branding_config["background_path"]
 
-        # Store in session state
-        st.session_state.assistant_config = merged_config
+        # --- Retrieval Config ---
+        self.retrieval_cfg = get_user_retrieval_config(user_id) or {}
+        st.session_state.retrieval_config = self.retrieval_cfg
+        st.session_state.query_type = self.retrieval_cfg.get("query_type", "fact")
+        st.session_state.prompt_style = self.retrieval_cfg.get("prompt_style", "default")
 
-        # Flatten config into keys for easy access
-        st.session_state["assistant_title"] = merged_config["title"]
-        st.session_state["assistant_intro"] = merged_config["welcome_message"]
-        st.session_state["instructions"] = merged_config["instructions"]
-        st.session_state["background_type"] = merged_config["background_type"]
-        st.session_state["background_url"] = merged_config["background_path"]
+        # --- Model Config ---
+        model_cfg = get_user_model_config(user_id) or {}
+        self.model_id = model_cfg.get("gen_model_id", "meta-llama/llama-4-scout-17b-16e-instruct")
+        st.session_state.gen_model_id = self.model_id
+        st.session_state.language = model_cfg.get("language", "English")
+        st.session_state.qna_examples = model_cfg.get("qna_examples", "")
 
-        self.vector_index = st.session_state.get("vector_index_name")
-        self.retrieval_cfg = st.session_state.get("retrieval_config", {})
-        self.schema_fields = st.session_state.get("schema_fields", [])
-        self.access_level = st.session_state.get("user_access_level", "public")
-
-        self.assistant_title = st.session_state["assistant_title"]
-        self.assistant_intro = st.session_state["assistant_intro"]
-        self.background_url = st.session_state["background_url"]
-
-        self.model_id = st.session_state.get("gen_model_id") or "meta-llama/llama-4-scout-17b-16e-instruct"
         self.model_params = {
-            "decoding_method": st.session_state.get("decoding_method", "greedy"),
-            "max_new_tokens": st.session_state.get("max_tokens", 800),
-            "temperature": st.session_state.get("temperature", 0.7),
-            "top_k": st.session_state.get("top_k_sample", 50),
-            "top_p": st.session_state.get("top_p", 0.9),
+            "decoding_method": model_cfg.get("decoding_method", "greedy"),
+            "max_new_tokens": model_cfg.get("max_tokens", 800),
+            "temperature": model_cfg.get("temperature", 0.7),
+            "top_k": model_cfg.get("top_k_sample", 50),
+            "top_p": model_cfg.get("top_p", 0.9),
             "repetition_penalty": 1.2,
             "stop_sequences": []
         }
@@ -76,12 +74,19 @@ class AssistantAgent:
             project_id=os.getenv("WATSONX_PROJECT_ID")
         )
 
+        # --- Core Pipeline ---
+        target_indexes = st.session_state.get("target_indexes", [])
+        self.vector_index = target_indexes[0] if target_indexes else None
+        self.access_level = st.session_state.get("user_access_level", "public")
+        self.schema_fields = st.session_state.get("schema_fields", [])
+
         self.embedder = Embedder()
         self.pipeline = RAGPipeline(
             index_name=self.vector_index,
             es_host=os.getenv("ELASTICSEARCH_HOST"),
             es_user=os.getenv("ELASTICSEARCH_USERNAME"),
-            es_password=os.getenv("ELASTICSEARCH_PASSWORD")
+            es_password=os.getenv("ELASTICSEARCH_PASSWORD"),
+            target_indexes=target_indexes
         )
 
     def query(self, user_input: str) -> str:
@@ -97,7 +102,6 @@ class AssistantAgent:
         reranked = self.pipeline.rerank_results(chunks)
         context = "\n---\n".join([c["text"] for c in reranked[:5]])
 
-        # Prefix context with intro / branding
         if self.assistant_intro:
             context = f"{self.assistant_intro.strip()}\n\n---\n\n{context}"
 
@@ -107,7 +111,7 @@ class AssistantAgent:
             instructions=st.session_state.get("instructions", ""),
             chat_history=previous_turns,
             language=st.session_state.get("language", "English"),
-            style=st.session_state.get("tone_style", "default"),
+            style=st.session_state.get("prompt_style", "default"),
             query_type=st.session_state.get("query_type", "fact")
         )
 
@@ -130,7 +134,7 @@ class AssistantAgent:
             response=full_response,
             thumb="",
             comment="",
-            user_role=st.session_state.get("user_access_level", "public")
+            user_role=self.access_level
         )
 
         return full_response

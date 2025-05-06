@@ -1,6 +1,5 @@
 import sqlite3
 import bcrypt
-from datetime import datetime
 import os
 import json
 import base64
@@ -232,6 +231,56 @@ def get_user_logo_file(user_id: int):
         except json.JSONDecodeError:
             return None
     return None
+
+
+def add_model_and_retrieval_columns():
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("PRAGMA table_info(users)")
+    columns = [row[1] for row in c.fetchall()]
+    if "retrieval_config" not in columns:
+        c.execute("ALTER TABLE users ADD COLUMN retrieval_config TEXT")
+    if "model_config" not in columns:
+        c.execute("ALTER TABLE users ADD COLUMN model_config TEXT")
+    conn.commit()
+    conn.close()
+
+
+def save_model_config(user_id: int, config_dict: dict):
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("UPDATE users SET model_config = ? WHERE id = ?", (json.dumps(config_dict), user_id))
+    conn.commit()
+    conn.close()
+
+
+def save_retrieval_config(user_id: int, config_dict: dict):
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("UPDATE users SET retrieval_config = ? WHERE id = ?", (json.dumps(config_dict), user_id))
+    conn.commit()
+    conn.close()
+
+
+def get_user_model_config(user_id: int):
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("SELECT model_config FROM users WHERE id = ?", (user_id,))
+    row = c.fetchone()
+    conn.close()
+    return json.loads(row[0]) if row and row[0] else {}
+
+
+def get_user_retrieval_config(user_id: int):
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("SELECT retrieval_config FROM users WHERE id = ?", (user_id,))
+    row = c.fetchone()
+    conn.close()
+    return json.loads(row[0]) if row and row[0] else {}
+
+
+
 
 def init_auth_db():
     create_user_table()

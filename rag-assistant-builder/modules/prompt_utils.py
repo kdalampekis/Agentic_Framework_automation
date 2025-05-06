@@ -1,13 +1,23 @@
-def build_prompt(user_query: str, context: str, chat_history: str = "", instructions: str = "", language: str = "English", style: str = "default", query_type: str = "fact") -> str:
-    # Style-to-instruction mapping
+import streamlit as st
+
+def build_prompt(
+    user_query: str,
+    context: str,
+    chat_history: str = "",
+    instructions: str = "",
+    language: str = "English",
+    style: str = "default",
+    query_type: str = "fact"
+) -> str:
+    # Style-based tone instruction
     tone_instructions = {
-        "default": "Answer accurately and clearly using the context provided.",
-        "brief": "Answer briefly using bullet points. Prioritize clarity over detail.",
-        "empathetic": "Provide the answer with empathy. Acknowledge any concern, then answer clearly.",
-        "technical": "Provide a precise, formal, and detailed response. Use domain-specific terminology if applicable."
+        "default": "Answer clearly and accurately using the provided context.",
+        "brief": "Give a concise response using bullet points where possible.",
+        "empathetic": "Respond with empathy. Acknowledge the user's concerns before answering.",
+        "technical": "Respond with technical precision. Use relevant terminology when appropriate."
     }
 
-    # Auto-map tone from query type if style is "auto"
+    # Map auto-style to inferred type
     if style == "auto":
         if query_type == "summary":
             style = "brief"
@@ -18,15 +28,21 @@ def build_prompt(user_query: str, context: str, chat_history: str = "", instruct
         else:
             style = "default"
 
-    system_instructions = tone_instructions.get(style, tone_instructions["default"])
+    tone = tone_instructions.get(style, tone_instructions["default"])
 
-    prompt = f'''
+    # Few-shot QnA examples
+    examples = st.session_state.get("qna_examples", "").strip()
+    example_block = f"Few-shot Examples:\n{examples}\n\n" if examples else ""
+
+    # Build prompt
+    prompt = f"""
 Assistant Instructions:
-{system_instructions}
+{tone}
 {instructions}
 
 Language: {language}
 
+{example_block}
 Context:
 {context}
 
@@ -37,10 +53,10 @@ User Question:
 {user_query}
 
 Response Rules:
-- Use only the context above to answer.
-- Be accurate, clear, and structured.
-- If the context is insufficient, say so.
+- Only use the context above to answer.
 - Respond in {language}.
-    '''.strip()
+- If context is insufficient, say so.
+- Format response clearly and helpfully.
+""".strip()
 
     return prompt

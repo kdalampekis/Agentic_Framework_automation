@@ -8,9 +8,9 @@ from datetime import datetime
 import streamlit as st
 from elasticsearch import Elasticsearch
 from dotenv import load_dotenv
+from modules.auth import get_user_model_config, get_user_retrieval_config
 
 load_dotenv()
-
 
 def export_assistant_config():
     user_id = st.session_state.get("user_id")
@@ -21,11 +21,11 @@ def export_assistant_config():
     export_dir = Path("export_bundle")
     export_dir.mkdir(exist_ok=True)
 
-    # 🧠 Assistant config
+    # 🧠 Assistant Config
     config_data = st.session_state.get("assistant_config", {})
     (export_dir / "assistant_config.json").write_text(json.dumps(config_data, indent=2, ensure_ascii=False))
 
-    # 💬 Chat history from DB
+    # 💬 Chat History from DB
     conn = sqlite3.connect("data/assistant_feedback.db")
     c = conn.cursor()
     c.execute("SELECT role, message, timestamp FROM history WHERE user_id = ?", (user_id,))
@@ -34,24 +34,35 @@ def export_assistant_config():
         for entry in history:
             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
-    # ✅ Feedback log
+    # ✅ Feedback Log
     if Path("feedback_log.jsonl").exists():
         shutil.copy("feedback_log.jsonl", export_dir / "feedback_log.jsonl")
 
+    # 🧠 Model Config
+    model_config = get_user_model_config(user_id) or {}
+    (export_dir / "model_config.json").write_text(json.dumps(model_config, indent=2, ensure_ascii=False))
 
-    # 🏷️ Metadata schema
+    # 🔍 Retrieval Config
+    retrieval_config = get_user_retrieval_config(user_id) or {}
+    (export_dir / "retrieval_config.json").write_text(json.dumps(retrieval_config, indent=2, ensure_ascii=False))
+
+    # 🏷️ Metadata Schema
     metadata_fields = st.session_state.get("schema_fields", [])
     if metadata_fields:
         (export_dir / "metadata_schema.json").write_text(json.dumps(metadata_fields, indent=2, ensure_ascii=False))
 
-    # 🔎 Index name
+    # 🔑 User Role
+    user_role = st.session_state.get("user_access_level", "public")
+    (export_dir / "user_role.txt").write_text(user_role)
+
+    # 🔎 Vector Index Name
     c.execute("SELECT vector_index FROM users WHERE id = ?", (user_id,))
     result = c.fetchone()
     index_name = result[0] if result else None
     if index_name:
         (export_dir / "vector_index.txt").write_text(index_name)
 
-        # 🧾 Get raw docs from ES
+        # 🧾 Export Raw Documents from ES
         es = Elasticsearch(
             os.getenv("ELASTICSEARCH_HOST"),
             basic_auth=(os.getenv("ELASTICSEARCH_USERNAME"), os.getenv("ELASTICSEARCH_PASSWORD")),
@@ -69,7 +80,7 @@ def export_assistant_config():
                 with open(kb_export / name, "w", encoding="utf-8") as f:
                     json.dump(source, f, indent=2, ensure_ascii=False)
 
-        # 📊 User logs from DB
+    # 📊 User Logs from DB
     conn = sqlite3.connect("data/assistant_logs.db")
     c = conn.cursor()
     c.execute("SELECT event_type, description, timestamp FROM event_logs WHERE user_id = ?", (user_id,))
@@ -80,13 +91,13 @@ def export_assistant_config():
 
     conn.close()
 
-    # 📦 Zip it
+    # 📦 Zip it all
     zip_name = f"assistant_bundle_{datetime.now().strftime('%Y%m%d_%H%M%S')}.zip"
     zip_path = Path(zip_name)
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
         for file in export_dir.rglob("*"):
             zipf.write(file, file.relative_to(export_dir))
 
-    # 💾 UI button
-    st.success("✅ Bundle created successfully!")
+    # 💾 UI Button
+    st.success("✅ Assistant bundle created successfully!")
     st.download_button("📥 Download Assistant Bundle", zip_path.read_bytes(), file_name=zip_name)

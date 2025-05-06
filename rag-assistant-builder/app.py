@@ -10,6 +10,7 @@ from modules.auth import (
 )
 from modules.event_logger import init_event_log_db, log_event
 from modules.auth import get_user_assistant_config  # make sure it's imported at the top
+from modules.auth import get_user_model_config, get_user_retrieval_config
 
 
 # ----------------------------------------
@@ -148,6 +149,13 @@ elif page == "💬 Chat Assistant":
     # Flatten values for easy use
     for key, value in config.items():
         st.session_state[key] = value
+
+    if "retrieval_config" not in st.session_state:
+        st.session_state.retrieval_config = get_user_retrieval_config(user_id) or {}
+
+    model_config = get_user_model_config(user_id) or {}
+    for k, v in model_config.items():
+        st.session_state[k] = v
 
     # ---- Compute Styles ----
     font_size_px = {"small": "16px", "medium": "20px", "large": "26px"}[config["font_size"]]
