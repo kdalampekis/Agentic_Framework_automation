@@ -47,7 +47,6 @@ class AssistantAgent:
         model_cfg = get_user_model_config(user_id) or {}
         self.model_id = model_cfg.get("gen_model_id", "meta-llama/llama-4-scout-17b-16e-instruct")
         st.session_state.gen_model_id = self.model_id
-        st.session_state.language = model_cfg.get("language", "English")
         st.session_state.qna_examples = model_cfg.get("qna_examples", "")
 
         self.model_params = {

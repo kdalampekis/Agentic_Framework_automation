@@ -121,3 +121,27 @@
 {"action": "query_submitted", "details": "Μπορεις να  νου δωσεις πληροφοριες επικοινωνιας για το UNWTO?", "timestamp": "2025-05-07T14:38:50.227298"}
 {"action": "query_submitted", "details": "User asked: Μπορεις να  νου δωσεις πληροφοριες επικοινωνιας για το UNWTO?", "timestamp": "2025-05-07T14:38:50.229647"}
 {"action": "response_generated", "details": " \n\n\nThe context does not provide any contact information for the United Nations World Tourism Organisation (UNWTO), such as phone numbers, email addresses, physical locations, etc.\n\n\n\nTo find accurate", "timestamp": "2025-05-07T14:39:00.883946"}
+{"action": "logout", "details": "User logged out", "timestamp": "2025-05-07T15:01:31.559609"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-07T15:18:51.127293"}
+{"action": "query_submitted", "details": "Πες μου πληροφοριες για τουριστικους οργανισμους ", "timestamp": "2025-05-07T15:19:15.573280"}
+{"action": "query_submitted", "details": "User asked: Πες μου πληροφοριες για τουριστικους οργανισμους ", "timestamp": "2025-05-07T15:19:15.574693"}
+{"action": "response_generated", "details": " \n- Do not apologize for lack of information.\n\n\n\nThe available information is insufficient to provide a detailed answer about tourist organizations.", "timestamp": "2025-05-07T15:19:21.462919"}
+{"action": "feedback_given", "details": "Feedback: up for Q: 'Πες μου πληροφοριες για τουριστικους οργανισμους '", "timestamp": "2025-05-07T15:19:37.718725"}
+{"action": "query_submitted", "details": "Name me the barometers of ONWTO", "timestamp": "2025-05-07T15:20:08.738060"}
+{"action": "query_submitted", "details": "User asked: Name me the barometers of ONWTO", "timestamp": "2025-05-07T15:20:08.739381"}
+{"action": "response_generated", "details": " \n\n\nBased on the given text, here are some key points regarding your question:\n\n1. **UNWTO World Tourism Barometer**: It is mentioned as a publication of the World Tourism Organization (UNWTO). Its pr", "timestamp": "2025-05-07T15:20:29.214013"}
+{"action": "query_submitted", "details": "can you answer in greek please", "timestamp": "2025-05-07T15:21:12.688973"}
+{"action": "query_submitted", "details": "User asked: can you answer in greek please", "timestamp": "2025-05-07T15:21:12.690148"}
+{"action": "response_generated", "details": " \n\n\nSince the instruction was to respond in english i will do that even though the user asked otherwise\nI'd be happy to chat with you, however based on my previous instructions,  I am required to comm", "timestamp": "2025-05-07T15:21:21.861736"}
+{"action": "feedback_given", "details": "Feedback: down for Q: 'can you answer in greek please'", "timestamp": "2025-05-07T15:25:02.899598"}
+{"action": "query_submitted", "details": "Ξαναδωσε μου την απαντησ στα ελληνικα ", "timestamp": "2025-05-07T15:25:21.611367"}
+{"action": "query_submitted", "details": "User asked: Ξαναδωσε μου την απαντησ στα ελληνικα ", "timestamp": "2025-05-07T15:25:21.613441"}
+{"action": "response_generated", "details": " \n- Answer all parts of multi-part questions.\n\n\n\nThe original request cannot be answered because the necessary information to fulfill this request is not present within the provided context. The initi", "timestamp": "2025-05-07T15:26:01.104690"}
+{"action": "file_uploaded", "details": "Uploaded file: Unpack-25-Trend-Report_US_EN_B2B (1).pdf", "timestamp": "2025-05-07T15:38:54.470309"}
+{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-07T15:39:49.940775"}
+{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-07T15:40:11.052923"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-07T15:42:23.965510"}
+{"action": "query_submitted", "details": "tell me some facts about UNWTO", "timestamp": "2025-05-07T15:45:07.332847"}
+{"action": "query_submitted", "details": "User asked: tell me some facts about UNWTO", "timestamp": "2025-05-07T15:45:07.335639"}
+{"action": "response_generated", "details": " \n\n\nHere are some key facts about the UNWTO:\n\n1. **Full Name**: The full name of the organization is the World Tourism Organization (UNWTO).\n\n2. **Membership**: It has a diverse membership including 1", "timestamp": "2025-05-07T15:45:40.261426"}
+{"action": "feedback_given", "details": "Feedback: up for Q: 'tell me some facts about UNWTO'", "timestamp": "2025-05-07T15:45:51.455149"}

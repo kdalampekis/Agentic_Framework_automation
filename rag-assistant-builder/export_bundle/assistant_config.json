@@ -4,8 +4,6 @@
   "instructions": "Please answer to the user's questions ",
   "background_type": "Image",
   "background_path": "stored_in_db",
-  "prompt_style": "default",
-  "language": "English",
   "background_enabled": true,
   "font_color": "#ffffff",
   "font_style": "Sans-serif",
@@ -16,5 +14,7 @@
   "secondary_color": "#2196F3",
   "header_align": "center",
   "logo_path": "stored_in_db",
-  "logo_size": "medium"
+  "logo_size": "medium",
+  "prompt_style": "default",
+  "language": "English"
 }
