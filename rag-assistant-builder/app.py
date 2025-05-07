@@ -18,6 +18,7 @@ from modules.feedback_db import init_db, save_chat_history
 from modules.assistant_agent import create_agent
 from modules.auth import get_user_logo_file, get_user_background
 import sqlite3
+from modules.config import default_assistant_config
 
 # --- Setup ---
 st.set_page_config(page_title="Agent Platform", page_icon="🤖", layout="wide")
@@ -95,7 +96,8 @@ elif page == "🧠 Model Settings":
 elif page == "💬 Chat Assistant":
 
     user_id = st.session_state.get("user_id", "anonymous")
-    config = st.session_state.assistant_config
+
+    config = {**default_assistant_config, **st.session_state.get("assistant_config", {})}
     for k, v in config.items():
         st.session_state[k] = v
 

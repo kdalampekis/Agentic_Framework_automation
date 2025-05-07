@@ -1,19 +1,20 @@
 {
-  "title": "test Assistant ",
-  "welcome_message": "Hello! How can Itest you today?",
-  "instructions": "test in greek fdwvdw",
+  "title": "My Assistant",
+  "welcome_message": "Hello! How can I help you today?",
+  "instructions": "Please answer to the user's questions ",
   "background_type": "Image",
   "background_path": "stored_in_db",
+  "prompt_style": "default",
+  "language": "English",
   "background_enabled": true,
-  "font_color": "#f1e9e9",
-  "font_style": "Sans",
+  "font_color": "#ffffff",
+  "font_style": "Sans-serif",
   "font_size": "medium",
   "line_height": "relaxed",
   "theme_mode": "dark",
-  "primary_color": "#ffffff",
+  "primary_color": "#4CAF50",
   "secondary_color": "#2196F3",
   "header_align": "center",
   "logo_path": "stored_in_db",
-  "logo_size": "small",
-  "show_background": true
+  "logo_size": "medium"
 }

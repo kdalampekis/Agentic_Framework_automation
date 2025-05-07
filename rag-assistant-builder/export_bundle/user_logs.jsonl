@@ -1,39 +1,123 @@
-{"action": "login", "details": "User logged in", "timestamp": "2025-05-05T12:12:12.852738"}
-{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-05T12:13:43.601961"}
-{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-05T12:14:00.893380"}
-{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-05T12:14:09.915526"}
-{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-05T12:14:14.859826"}
-{"action": "file_uploaded", "details": "Uploaded file: WEF_Future_of_Travel_and_Tourism_2025.pdf", "timestamp": "2025-05-05T12:14:25.104476"}
-{"action": "file_uploaded", "details": "Uploaded file: WEF_Future_of_Travel_and_Tourism_2025.pdf", "timestamp": "2025-05-05T12:14:36.228925"}
-{"action": "file_uploaded", "details": "Uploaded file: WEF_Future_of_Travel_and_Tourism_2025.pdf", "timestamp": "2025-05-05T12:14:39.314909"}
-{"action": "file_uploaded", "details": "Uploaded file: WEF_Future_of_Travel_and_Tourism_2025.pdf", "timestamp": "2025-05-05T12:14:45.954955"}
-{"action": "assistant_created", "details": "Assistant initialized with model google/flan-t5-xl", "timestamp": "2025-05-05T12:15:49.323201"}
-{"action": "query_submitted", "details": "Tell me what is your job ?", "timestamp": "2025-05-05T12:16:10.376021"}
-{"action": "query_submitted", "details": "User asked: Tell me what is your job ?", "timestamp": "2025-05-05T12:16:10.378560"}
-{"action": "response_generated", "details": "Be accurate, clear, and structured.", "timestamp": "2025-05-05T12:16:11.743582"}
-{"action": "config_exported", "details": "User exported assistant configuration", "timestamp": "2025-05-05T12:18:29.952146"}
-{"action": "config_exported", "details": "User exported assistant configuration", "timestamp": "2025-05-05T12:18:33.311846"}
-{"action": "config_exported", "details": "User exported assistant configuration", "timestamp": "2025-05-05T12:18:41.451342"}
-{"action": "login", "details": "User logged in", "timestamp": "2025-05-05T12:48:31.103362"}
-{"action": "assistant_created", "details": "Assistant initialized with model None", "timestamp": "2025-05-05T12:48:57.348672"}
-{"action": "login", "details": "User logged in", "timestamp": "2025-05-05T17:13:01.704829"}
-{"action": "assistant_created", "details": "Assistant initialized with model None", "timestamp": "2025-05-05T17:15:26.825207"}
-{"action": "login", "details": "User logged in", "timestamp": "2025-05-05T17:15:42.580270"}
-{"action": "assistant_created", "details": "Assistant initialized with model None", "timestamp": "2025-05-05T17:15:56.039616"}
-{"action": "login", "details": "User logged in", "timestamp": "2025-05-05T17:18:06.472241"}
-{"action": "assistant_created", "details": "Assistant initialized with model None", "timestamp": "2025-05-05T17:18:16.549837"}
-{"action": "login", "details": "User logged in", "timestamp": "2025-05-05T18:19:44.172927"}
-{"action": "assistant_created", "details": "Assistant initialized with model None", "timestamp": "2025-05-05T18:20:08.537752"}
-{"action": "login", "details": "User logged in", "timestamp": "2025-05-05T18:22:39.435614"}
-{"action": "assistant_created", "details": "Assistant initialized with model None", "timestamp": "2025-05-05T18:24:09.626885"}
-{"action": "query_submitted", "details": "what is your job ?", "timestamp": "2025-05-05T18:24:49.129322"}
-{"action": "query_submitted", "details": "User asked: what is your job ?", "timestamp": "2025-05-05T18:24:49.130500"}
-{"action": "response_generated", "details": "assistant<|header_end|>\n\nI'm not sure I understand how I'm being tested or what's expected of me based on \"test in greek fdwvdw\". However, according to our conversation history, when asked about my ro", "timestamp": "2025-05-05T18:25:03.740297"}
-{"action": "query_submitted", "details": "tell me again in greek ", "timestamp": "2025-05-05T18:25:35.108593"}
-{"action": "query_submitted", "details": "User asked: tell me again in greek ", "timestamp": "2025-05-05T18:25:35.109469"}
-{"action": "response_generated", "details": "", "timestamp": "2025-05-05T18:25:36.345524"}
-{"action": "query_submitted", "details": "ok what is the capital of greece", "timestamp": "2025-05-05T18:25:51.957068"}
-{"action": "query_submitted", "details": "User asked: ok what is the capital of greece", "timestamp": "2025-05-05T18:25:51.958317"}
-{"action": "response_generated", "details": "", "timestamp": "2025-05-05T18:25:53.044242"}
-{"action": "login", "details": "User logged in", "timestamp": "2025-05-06T08:42:15.400347"}
-{"action": "config_exported", "details": "User exported assistant configuration", "timestamp": "2025-05-06T08:42:42.757406"}
+{"action": "file_uploaded", "details": "Uploaded file: WEF_Future_of_Travel_and_Tourism_2025.pdf", "timestamp": "2025-05-06T11:48:53.987714"}
+{"action": "file_uploaded", "details": "Uploaded file: WEF_Future_of_Travel_and_Tourism_2025.pdf", "timestamp": "2025-05-06T11:49:13.120581"}
+{"action": "file_uploaded", "details": "Uploaded file: WEF_Future_of_Travel_and_Tourism_2025.pdf", "timestamp": "2025-05-06T11:49:24.957985"}
+{"action": "document_indexed", "details": "Indexed file: WEF_Future_of_Travel_and_Tourism_2025.pdf into epa_index", "timestamp": "2025-05-06T11:49:53.100342"}
+{"action": "file_uploaded", "details": "Uploaded file: WEF_Future_of_Travel_and_Tourism_2025.pdf", "timestamp": "2025-05-06T11:49:57.802033"}
+{"action": "file_uploaded", "details": "Uploaded file: WEF_Future_of_Travel_and_Tourism_2025.pdf", "timestamp": "2025-05-06T11:50:06.683438"}
+{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-06T11:50:14.980970"}
+{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-06T11:50:22.960477"}
+{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-06T11:50:33.726849"}
+{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-06T11:50:39.037962"}
+{"action": "document_indexed", "details": "Indexed file: UNWTO_World Tourism Barometer 23- November.pdf into kostas_index", "timestamp": "2025-05-06T11:50:54.266130"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-06T11:51:56.754972"}
+{"action": "query_submitted", "details": "hello tell me about UNWTO publications", "timestamp": "2025-05-06T11:53:04.665005"}
+{"action": "query_submitted", "details": "User asked: hello tell me about UNWTO publications", "timestamp": "2025-05-06T11:53:04.666452"}
+{"action": "response_generated", "details": " \n- Answer all parts of question if multi-part.\n\nHere is the response:\n\nAccording to the given text, here are some key points regarding UNWTO publications:\n1. All UNWTO publications are protected by c", "timestamp": "2025-05-06T11:53:18.963075"}
+{"action": "query_submitted", "details": "hello tell me about UNWTO in general ", "timestamp": "2025-05-06T11:58:41.958490"}
+{"action": "query_submitted", "details": "User asked: hello tell me about UNWTO in general ", "timestamp": "2025-05-06T11:58:41.960072"}
+{"action": "response_generated", "details": " \n- Address every aspect of the query.\n\n\nHere is the response:\n\n\n**Introduction to UNWTO**\n\nThe World Tourism Organization (UNWTO) is described as the United Nations' specialized agency responsible fo", "timestamp": "2025-05-06T11:59:07.524049"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-06T11:59:34.637848"}
+{"action": "query_submitted", "details": "hello tell me about UNWTO publications", "timestamp": "2025-05-06T11:59:42.926018"}
+{"action": "query_submitted", "details": "User asked: hello tell me about UNWTO publications", "timestamp": "2025-05-06T11:59:42.926789"}
+{"action": "response_generated", "details": " \n- Answer all parts of question if multi-part.\n\nHere is the response:\n\nAccording to the given text, here are some key points regarding UNWTO publications:\n1. All UNWTO publications are protected by c", "timestamp": "2025-05-06T11:59:56.989767"}
+{"action": "query_submitted", "details": "hello tell me about UNWTO publications\n\n", "timestamp": "2025-05-06T12:06:11.416595"}
+{"action": "query_submitted", "details": "User asked: hello tell me about UNWTO publications\n\n", "timestamp": "2025-05-06T12:06:11.417781"}
+{"action": "response_generated", "details": " \n- Do not apologize.\n\n\n\n## Step 1: Identify key information about UNWTO publications from the given context.\nThe context states that \"All UNWTO publications are protected by copyright.\" It also menti", "timestamp": "2025-05-06T12:06:38.567273"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-06T12:10:41.005961"}
+{"action": "query_submitted", "details": "UNWTO World Tourism Barometer", "timestamp": "2025-05-06T12:10:55.708283"}
+{"action": "query_submitted", "details": "User asked: UNWTO World Tourism Barometer", "timestamp": "2025-05-06T12:10:55.709224"}
+{"action": "response_generated", "details": " \n- Answer all parts of question if multi-part.\n\nBased on your understanding from reading the given text about \"UNWTO World Tourism Barometer\", please respond accordingly.\n\n\nWhat does the UNWTO World ", "timestamp": "2025-05-06T12:11:43.076776"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-06T12:13:33.190137"}
+{"action": "query_submitted", "details": "UNWTO World Tourism Barometer\n", "timestamp": "2025-05-06T12:13:41.426810"}
+{"action": "query_submitted", "details": "User asked: UNWTO World Tourism Barometer\n", "timestamp": "2025-05-06T12:13:41.427798"}
+{"action": "response_generated", "details": " \n- Answer all parts of question if multi-part.\n\n\nYou asked about \"UNWTO World Tourism Barometer\". Here are some key points:\n\n1. **Definition**: The UNWTO World Tourism Barometer is a publication of t", "timestamp": "2025-05-06T12:13:58.710079"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-06T12:19:26.346695"}
+{"action": "query_submitted", "details": "UNWTO World Tourism Barometer", "timestamp": "2025-05-06T12:19:33.377657"}
+{"action": "query_submitted", "details": "User asked: UNWTO World Tourism Barometer", "timestamp": "2025-05-06T12:19:33.378585"}
+{"action": "response_generated", "details": " \n- Answer all parts of question if multi-part.\n\nBased on your understanding from reading the given text about \"UNWTO World Tourism Barometer\", please respond accordingly.\n\n\nWhat does the UNWTO World ", "timestamp": "2025-05-06T12:19:51.316214"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-06T12:26:13.025522"}
+{"action": "query_submitted", "details": "UNWTO World Tourism Barometer", "timestamp": "2025-05-06T12:26:20.402531"}
+{"action": "query_submitted", "details": "User asked: UNWTO World Tourism Barometer", "timestamp": "2025-05-06T12:26:20.403475"}
+{"action": "response_generated", "details": " \n- Answer all parts of question if multi-part.\n\nBased on your understanding from reading the given text about \"UNWTO World Tourism Barometer\", please respond accordingly.\n\n\nWhat does the UNWTO World ", "timestamp": "2025-05-06T12:26:38.220032"}
+{"action": "query_submitted", "details": "UNWTO World Tourism Barometer\n\n", "timestamp": "2025-05-06T12:29:56.743228"}
+{"action": "query_submitted", "details": "User asked: UNWTO World Tourism Barometer\n\n", "timestamp": "2025-05-06T12:29:56.744155"}
+{"action": "response_generated", "details": " \n- Do not summarize the entire passage.\n\n\n\nHow often is the information in the UNWTO World Tourism Barometer updated? \n\n\nAccording to the given context, the information in the UNWTO World Tourism Bar", "timestamp": "2025-05-06T12:30:06.009455"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-06T12:32:37.543333"}
+{"action": "query_submitted", "details": "tell me about UNWTO’s membership", "timestamp": "2025-05-06T12:32:48.238368"}
+{"action": "query_submitted", "details": "User asked: tell me about UNWTO’s membership", "timestamp": "2025-05-06T12:32:48.239264"}
+{"action": "response_generated", "details": " \n- Answer all parts of the question.\n\n\nAccording to the text, here are some details regarding UNWTO's membership:\n\n1. **Number of Countries**: The organization has 160 member countries.\n\n2. **Associa", "timestamp": "2025-05-06T12:33:05.618207"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-06T12:34:30.241082"}
+{"action": "query_submitted", "details": "tell me about UNWTO’s membership", "timestamp": "2025-05-06T12:34:41.361722"}
+{"action": "query_submitted", "details": "User asked: tell me about UNWTO’s membership", "timestamp": "2025-05-06T12:34:41.362699"}
+{"action": "response_generated", "details": " \n- Answer all parts of the question.\n\n\nAccording to the given information, here are some key points regarding UNWTO's membership:\n\n1. **Number of Members**: The organization has a total of 160 member", "timestamp": "2025-05-06T12:35:03.748314"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-06T12:36:39.809338"}
+{"action": "query_submitted", "details": "tell me about UNWTO’s membership", "timestamp": "2025-05-06T12:36:51.801893"}
+{"action": "query_submitted", "details": "User asked: tell me about UNWTO’s membership", "timestamp": "2025-05-06T12:36:51.802981"}
+{"action": "response_generated", "details": " \n- Answer all parts of the question.\n\n\nAccording to the given information, here are some key points regarding UNWTO's membership:\n\n1. **Number of Members**: The organization has a total of 160 member", "timestamp": "2025-05-06T12:37:14.745190"}
+{"action": "query_submitted", "details": "About the UNWTO World Tourism Barometer", "timestamp": "2025-05-06T12:38:24.221659"}
+{"action": "query_submitted", "details": "User asked: About the UNWTO World Tourism Barometer", "timestamp": "2025-05-06T12:38:24.222848"}
+{"action": "response_generated", "details": " \n- Do not apologize or make excuses.\n\n\n\n## Step 1: Introduction to the UNWTO World Tourism Barometer\nThe UNWTO World Tourism Barometer is a publication by the World Tourism Organization (UNWTO) desig", "timestamp": "2025-05-06T12:39:17.478857"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-06T12:43:14.562257"}
+{"action": "query_submitted", "details": "tell me about All UNWTO publications", "timestamp": "2025-05-06T12:43:26.431891"}
+{"action": "query_submitted", "details": "User asked: tell me about All UNWTO publications", "timestamp": "2025-05-06T12:43:26.432764"}
+{"action": "response_generated", "details": " \n- Answer all parts of question if multi-part.\n\nAccording to the text, here are some key points regarding all UNWTO publications:\n\n1. **Copyright Protection**: All UNWTO publications are protected by", "timestamp": "2025-05-06T12:43:56.220094"}
+{"action": "feedback_given", "details": "Feedback: up for Q: 'tell me about All UNWTO publications'", "timestamp": "2025-05-06T12:44:17.081532"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-06T12:46:03.407382"}
+{"action": "query_submitted", "details": "tell me about All UNWTO publications", "timestamp": "2025-05-06T12:46:12.696674"}
+{"action": "query_submitted", "details": "User asked: tell me about All UNWTO publications", "timestamp": "2025-05-06T12:46:12.697662"}
+{"action": "response_generated", "details": " \n- Answer all parts of question if multi-part.\n\nAccording to the text, here are some key points regarding all UNWTO publications:\n\n1. **Copyright Protection**: All UNWTO publications are protected by", "timestamp": "2025-05-06T12:46:42.339650"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-06T12:51:21.305887"}
+{"action": "query_submitted", "details": "tell me about All UNWTO publications", "timestamp": "2025-05-06T12:51:30.910271"}
+{"action": "query_submitted", "details": "User asked: tell me about All UNWTO publications", "timestamp": "2025-05-06T12:51:30.911331"}
+{"action": "response_generated", "details": " \n- Answer all parts of question.\n\nAccording to the given text, here's what we know about all UNWTO publications:\n\n1. **Copyright Protection**: All UNWTO publications are protected by copyright.\n2. **", "timestamp": "2025-05-06T12:51:57.016649"}
+{"action": "feedback_given", "details": "Feedback: up for Q: 'tell me about All UNWTO publications'", "timestamp": "2025-05-06T12:52:10.020227"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-06T12:54:05.495338"}
+{"action": "query_submitted", "details": "tell me about All UNWTO publications", "timestamp": "2025-05-06T12:54:18.053451"}
+{"action": "query_submitted", "details": "User asked: tell me about All UNWTO publications", "timestamp": "2025-05-06T12:54:18.054446"}
+{"action": "response_generated", "details": " \n- Answer all parts of question.\n\nAccording to the given text, here are some key points regarding \"All UNWTO publications\":\n\n1. **Copyright Protection**: All UNWTO publications are protected by copyr", "timestamp": "2025-05-06T12:54:48.614386"}
+{"action": "feedback_given", "details": "Feedback: up for Q: 'tell me about All UNWTO publications'", "timestamp": "2025-05-06T12:54:58.874144"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-06T12:59:35.338013"}
+{"action": "query_submitted", "details": "tell me about All UNWTO publications", "timestamp": "2025-05-06T12:59:43.792262"}
+{"action": "query_submitted", "details": "User asked: tell me about All UNWTO publications", "timestamp": "2025-05-06T12:59:43.793111"}
+{"action": "response_generated", "details": " \n- Answer all parts of question if multi-part.\n\nAccording to the text, here are some key points regarding all UNWTO publications:\n\n1. **Copyright Protection**: All UNWTO publications are protected by", "timestamp": "2025-05-06T13:00:13.667651"}
+{"action": "feedback_given", "details": "Feedback: up for Q: 'tell me about All UNWTO publications'", "timestamp": "2025-05-06T13:00:22.100016"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-07T07:32:37.956390"}
+{"action": "query_submitted", "details": "tell me infos about UNWTO", "timestamp": "2025-05-07T07:33:37.942765"}
+{"action": "query_submitted", "details": "User asked: tell me infos about UNWTO", "timestamp": "2025-05-07T07:33:37.944384"}
+{"action": "response_generated", "details": " \n- Answer all parts of question if possible.\n\nHere are some key points about the UNWTO:\n\n1. **Membership**: The UNWTO has 160 member countries, 6 associate members, 2 permanent observers, and over 50", "timestamp": "2025-05-07T07:34:16.621621"}
+{"action": "feedback_given", "details": "Feedback: up for Q: 'tell me infos about UNWTO'", "timestamp": "2025-05-07T07:34:35.569251"}
+{"action": "query_submitted", "details": "tell me infos about UNWTO and the barometer ", "timestamp": "2025-05-07T07:36:16.449417"}
+{"action": "query_submitted", "details": "User asked: tell me infos about UNWTO and the barometer ", "timestamp": "2025-05-07T07:36:16.451007"}
+{"action": "response_generated", "details": " \n- Provide direct answers where possible.\n\n\nBased on the given excerpt, here are some key points about the UNWTO and the World Tourism Barometer:\n\n\n**About the UNWTO**\n\n*   It stands for the World To", "timestamp": "2025-05-07T07:36:57.550628"}
+{"action": "feedback_given", "details": "Feedback: up for Q: 'tell me infos about UNWTO and the barometer '", "timestamp": "2025-05-07T07:37:07.669845"}
+{"action": "assistant_created", "details": "Agent initialized with model meta-llama/llama-3-3-70b-instruct", "timestamp": "2025-05-07T14:31:07.975286"}
+{"action": "query_submitted", "details": "ok can you tell me inforamtions abot UNWTO", "timestamp": "2025-05-07T14:32:05.255214"}
+{"action": "query_submitted", "details": "User asked: ok can you tell me inforamtions abot UNWTO", "timestamp": "2025-05-07T14:32:05.257210"}
+{"action": "response_generated", "details": " \nThe information about UNWTO from the given context is not available as there are no details mentioned regarding it.\n\n\n\nHowever since this conversation just started i will provide some general info o", "timestamp": "2025-05-07T14:32:20.188575"}
+{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-07T14:32:53.064726"}
+{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-07T14:33:02.138000"}
+{"action": "file_uploaded", "details": "Uploaded file: UNWTO_World Tourism Barometer 23- November.pdf", "timestamp": "2025-05-07T14:33:13.024357"}
+{"action": "document_indexed", "details": "Indexed file: UNWTO_World Tourism Barometer 23- November.pdf into test_2_index", "timestamp": "2025-05-07T14:33:33.413736"}
+{"action": "query_submitted", "details": "ok can you tell me inforamtions abot UNWTO", "timestamp": "2025-05-07T14:34:26.057997"}
+{"action": "query_submitted", "details": "User asked: ok can you tell me inforamtions abot UNWTO", "timestamp": "2025-05-07T14:34:26.059281"}
+{"action": "response_generated", "details": " \n- Answer based on previous chat history.\n\nSince we already discussed that topic , here is a quick recap :\nThe World Tourism Organization (UNWTO) is a specialized agency of the United Nations respons", "timestamp": "2025-05-07T14:34:36.279783"}
+{"action": "query_submitted", "details": "can you tell me about UNWTO?", "timestamp": "2025-05-07T14:35:01.562728"}
+{"action": "query_submitted", "details": "User asked: can you tell me about UNWTO?", "timestamp": "2025-05-07T14:35:01.564407"}
+{"action": "response_generated", "details": " \n- Do not apologize if you cannot find the relevant information in the text.\n\nassistant<|end_header_id|>\n\nHere's what I found out about UNWTO:\n\n* The World Tourism Organization (UNWTO) is the United ", "timestamp": "2025-05-07T14:35:30.645053"}
+{"action": "feedback_given", "details": "Feedback: up for Q: 'ok can you tell me inforamtions abot UNWTO'", "timestamp": "2025-05-07T14:35:41.168347"}
+{"action": "feedback_given", "details": "Feedback: up for Q: 'can you tell me about UNWTO?'", "timestamp": "2025-05-07T14:35:46.293993"}
+{"action": "query_submitted", "details": "ok can you tell me about barometers ?", "timestamp": "2025-05-07T14:36:06.294274"}
+{"action": "query_submitted", "details": "User asked: ok can you tell me about barometers ?", "timestamp": "2025-05-07T14:36:06.295623"}
+{"action": "response_generated", "details": " \n- Be concise but complete.\n\n\n\nBased on our conversation, it seems there isn't enough info available regarding \"barometer\" from my knowledge cut off . Would you be able to provide some context ? That", "timestamp": "2025-05-07T14:36:14.085862"}
+{"action": "feedback_given", "details": "Feedback: up for Q: 'ok can you tell me about barometers ?'", "timestamp": "2025-05-07T14:36:19.479479"}
+{"action": "query_submitted", "details": "Tell me about UNWTO barometer ", "timestamp": "2025-05-07T14:36:31.811281"}
+{"action": "query_submitted", "details": "User asked: Tell me about UNWTO barometer ", "timestamp": "2025-05-07T14:36:31.812720"}
+{"action": "response_generated", "details": " \n- Answer all parts of question.\n\n\nAccording to the given excerpt, here are key points about the UNWTO World Tourism Barometer:\n\n1. **Definition**: The UNWTO World Tourism Barometer is a publication ", "timestamp": "2025-05-07T14:37:06.299223"}
+{"action": "feedback_given", "details": "Feedback: up for Q: 'Tell me about UNWTO barometer '", "timestamp": "2025-05-07T14:37:26.501666"}
+{"action": "query_submitted", "details": "what is the NWTO Tourism Market Intelligence and Competitiveness Department?", "timestamp": "2025-05-07T14:37:55.924033"}
+{"action": "query_submitted", "details": "User asked: what is the NWTO Tourism Market Intelligence and Competitiveness Department?", "timestamp": "2025-05-07T14:37:55.925590"}
+{"action": "response_generated", "details": " \n\n\nNWTO Tourism Market Intelligence and Competitiveness Department appears to refer to an entity within the World Tourism Organization (UNWTO). Based on the text:\n\n\n*   It is mentioned that the depar", "timestamp": "2025-05-07T14:38:14.207076"}
+{"action": "feedback_given", "details": "Feedback: down for Q: 'what is the NWTO Tourism Market Intelligence and Competitiveness Department?'", "timestamp": "2025-05-07T14:38:20.305586"}
+{"action": "query_submitted", "details": "Μπορεις να  νου δωσεις πληροφοριες επικοινωνιας για το UNWTO?", "timestamp": "2025-05-07T14:38:50.227298"}
+{"action": "query_submitted", "details": "User asked: Μπορεις να  νου δωσεις πληροφοριες επικοινωνιας για το UNWTO?", "timestamp": "2025-05-07T14:38:50.229647"}
+{"action": "response_generated", "details": " \n\n\nThe context does not provide any contact information for the United Nations World Tourism Organisation (UNWTO), such as phone numbers, email addresses, physical locations, etc.\n\n\n\nTo find accurate", "timestamp": "2025-05-07T14:39:00.883946"}

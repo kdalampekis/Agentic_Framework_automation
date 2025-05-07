@@ -16,15 +16,14 @@ def update_and_persist_config(key, value):
         set_user_assistant_config(user_id, st.session_state.assistant_config)
 
 
-def render():
-    default_config = {
+default_config = {
         "title": "My Assistant",
         "welcome_message": "Hello! How can I help you today?",
         "instructions": "",
         "background_type": None,
         "background_path": None,
         "background_enabled": True,
-        "font_color": "#ffffff",
+        "font_color": "#000000",
         "font_style": "Sans-serif",
         "font_size": "medium",
         "line_height": "relaxed",
@@ -33,8 +32,10 @@ def render():
         "secondary_color": "#2196F3",
         "header_align": "left",
         "logo_path": None,
-        "logo_size": "medium"  # options: small, medium, large
+        "logo_size": "medium"
     }
+
+def render():
 
     if "assistant_config" not in st.session_state:
         st.session_state.assistant_config = default_config

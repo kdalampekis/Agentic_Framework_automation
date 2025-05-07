@@ -14,6 +14,7 @@ from modules.utils import simulate_typing
 import os
 from dotenv import load_dotenv
 from modules.event_logger import log_event
+from modules.config import default_assistant_config
 
 load_dotenv()
 
@@ -22,17 +23,8 @@ class AssistantAgent:
         user_id = st.session_state.get("user_id", "anonymous")
 
         # --- Assistant Branding Config ---
-        default_config = {
-            "title": "My Assistant",
-            "welcome_message": "Hello! How can I help you today?",
-            "instructions": "",
-            "background_type": None,
-            "background_path": None,
-            "prompt_style": "default",
-            "language": "English"
-        }
         db_config = get_user_assistant_config(user_id) or {}
-        branding_config = {**default_config, **db_config}
+        branding_config = {**default_assistant_config, **db_config}
         st.session_state.assistant_config = branding_config
         for k, v in branding_config.items():
             st.session_state[k] = v
@@ -114,7 +106,6 @@ class AssistantAgent:
             context=context,
             instructions=st.session_state.get("instructions", ""),
             chat_history=previous_turns,
-            language=st.session_state.get("language", "English"),
             style=st.session_state.get("prompt_style", "default"),
             query_type=st.session_state.get("query_type", "fact")
         )

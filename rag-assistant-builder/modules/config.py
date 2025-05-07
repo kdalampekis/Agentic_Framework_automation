@@ -11,6 +11,26 @@ from dotenv import load_dotenv
 from modules.auth import get_user_model_config, get_user_retrieval_config
 
 load_dotenv()
+default_assistant_config = {
+    "title": "My Assistant",
+    "welcome_message": "Hello! How can I help you today?",
+    "instructions": "",
+    "background_type": None,
+    "background_path": None,
+    "background_enabled": True,
+    "font_color": "#000000",
+    "font_style": "Sans-serif",
+    "font_size": "medium",
+    "line_height": "relaxed",
+    "theme_mode": "dark",
+    "primary_color": "#4CAF50",
+    "secondary_color": "#2196F3",
+    "header_align": "center",
+    "logo_path": None,
+    "logo_size": "medium",
+    "prompt_style": "default",
+    "language": "English"
+}
 
 def export_assistant_config():
     user_id = st.session_state.get("user_id")

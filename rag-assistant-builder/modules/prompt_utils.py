@@ -1,5 +1,6 @@
 import streamlit as st
 from langdetect import detect
+from modules.feedback_db import get_last_user_feedback
 
 
 def build_prompt(
@@ -7,7 +8,6 @@ def build_prompt(
     context: str,
     chat_history: str = "",
     instructions: str = "",
-    language: str = "",
     style: str = "default",
     query_type: str = "fact"
 ) -> str:
@@ -33,11 +33,8 @@ def build_prompt(
     tone = tone_instructions.get(style, tone_instructions["default"])
 
     # 🔍 Detect language if not set
-    if not language or language == "auto":
-        try:
-            language = detect(user_query)
-        except Exception:
-            language = "English"
+    language = detect(user_query)
+
 
     # Few-shot QnA examples
     examples = st.session_state.get("qna_examples", "").strip()
@@ -46,6 +43,14 @@ def build_prompt(
     # Ensure context is not empty (retrieved info)
     if not context.strip():
         context = "No relevant information was found in the knowledge base."
+
+    user_id = st.session_state.get("user_id", "anonymous")
+    feedback = get_last_user_feedback(user_id)
+    feedback_block = ""
+    if feedback:
+        thumb = "👍" if feedback["thumb"] == "up" else "👎"
+        comment = feedback["comment"]
+        feedback_block = f"\n\nUser's Last Feedback:\n- Thumb: {thumb}\n- Comment: {comment}"
 
     # 🧠 Build prompt
     prompt = f"""
@@ -56,6 +61,10 @@ Assistant Instructions:
 Language: {language}
 
 {example_block}
+
+User's Last Feedback:
+{feedback_block}
+
 Context:
 {context}
 
@@ -64,6 +73,7 @@ Chat History:
 
 User Question:
 {user_query}
+
 
 Response Rules:
 - Only use the context above to answer.

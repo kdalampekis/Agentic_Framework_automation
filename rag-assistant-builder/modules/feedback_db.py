@@ -67,3 +67,16 @@ def get_user_history(user_id):
     rows = cursor.fetchall()
     conn.close()
     return rows
+
+def get_last_user_feedback(user_id: str):
+    conn = sqlite3.connect("data/assistant_feedback.db")
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT thumbs, comment FROM feedback
+        WHERE user_id = ?
+        ORDER BY timestamp DESC
+        LIMIT 1
+    """, (user_id,))
+    row = cursor.fetchone()
+    conn.close()
+    return {"thumb": row[0], "comment": row[1]} if row else None

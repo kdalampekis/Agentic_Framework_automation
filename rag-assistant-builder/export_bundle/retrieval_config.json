@@ -1,0 +1,22 @@
+{
+  "use_hybrid": false,
+  "hybrid_weight": 0.5,
+  "rerank_strategy": "length",
+  "similarity_threshold": 0.75,
+  "top_k": 5,
+  "expand_query": false,
+  "deduplicate": true,
+  "chunk_join_count": 3,
+  "show_debug": true,
+  "highlight_exact_matches": true,
+  "metadata_filter_logic": "AND",
+  "semantic_filter_term": "",
+  "query_type": "auto",
+  "compress_context": false,
+  "prompt_style": "default",
+  "target_indexes": [
+    "test_2_index"
+  ],
+  "summarize_chunks": false,
+  "max_context_tokens": 8000
+}
