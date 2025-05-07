@@ -2,8 +2,17 @@
   "manifest_version": 3,
   "name": "cURL Capture Assistant",
   "version": "1.0",
-  "permissions": ["webRequest", "webRequestBlocking", "storage", "scripting", "tabs"],
-  "host_permissions": ["<all_urls>"],
+  "description": "Captures cURL-compatible HTTP requests including headers and bodies.",
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
   "background": {
     "service_worker": "background.js"
   },
