@@ -37,5 +37,5 @@ def render_feedback(question: str, response: str) -> bool:
 
         st.success("✅ Feedback submitted.")
         return True
-
-    return False
+    else:
+        return False
