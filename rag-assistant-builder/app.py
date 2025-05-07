@@ -8,6 +8,7 @@ from modules import (
     model_config,
     retrieval_config,
 )
+from openapi_generation import openapi_config as openapi_module
 from modules.auth import (
     init_auth_db, authenticate_user, register_user,
     get_user_metadata_schema, get_user_assistant_config
@@ -75,6 +76,7 @@ page = st.sidebar.radio("Navigate", [
     "💬 Chat Assistant",
     "📦 Export Assistant Bundles",
     "📊 Admin Dashboard" if st.session_state.get("user_access_level") == "admin" else ""
+    "🤖 Agent Platform"
 ])
 
 # --- Route Handlers ---
@@ -177,6 +179,8 @@ elif page == "💬 Chat Assistant":
                 if submitted:
                     st.session_state.feedback_given.add(question_key)
 
+elif page == "🤖 Agent Platform":
+    openapi_module.render()
 
 elif page == "📦 Export Assistant Bundles":
     config.export_assistant_config()
@@ -189,3 +193,5 @@ elif page == "📊 Admin Dashboard":
     for r in c.fetchall():
         st.write(f"👤 **{r[1]}** | 📧 {r[2]} | 🛡️ {r[3]} | 🕒 {r[4]}")
     conn.close()
+
+
