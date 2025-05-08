@@ -95,6 +95,7 @@ class RAGPipeline:
                 if doc_id:
                     meta["source_link"] = f"/preview/{doc_id}"
                     meta["source_title"] = title
+                    meta["source_index"] = f"{index}_raw"
 
                 if summarize and "summary" not in meta:
                     meta["summary"] = summarize_text(source["text"][:1000])

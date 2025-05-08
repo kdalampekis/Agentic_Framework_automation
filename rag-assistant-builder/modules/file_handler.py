@@ -1,3 +1,4 @@
+import base64
 import os
 import tempfile
 import streamlit as st
@@ -9,11 +10,11 @@ import pdfplumber
 import pytesseract
 import nltk
 from modules.embedder import Embedder
+from modules.es_client import get_file_from_elastic
 from modules.utils import upload_raw_file_to_elasticsearch
 from elasticsearch import Elasticsearch
 from modules.event_logger import log_event
 from modules.auth import set_user_metadata_schema
-from modules.auth import set_user_vector_index
 
 nltk.download("punkt")
 
@@ -21,6 +22,64 @@ class FileHandler:
     def __init__(self):
         self.supported_extensions = [".pdf", ".docx", ".xlsx", ".xls", ".txt"]
         self.embedder = Embedder()
+
+    def ocr_from_image(image):
+        return pytesseract.image_to_string(image)
+
+    def download_file(doc_id):
+        file_content, filename = get_file_from_elastic(doc_id)
+        st.download_button(
+            label="Download File",
+            data=file_content,
+            file_name=filename,
+            mime="application/octet-stream"
+        )
+
+    def get_file_link(doc_id):
+        file_content, filename = get_file_from_elastic(doc_id)
+        b64 = base64.b64encode(file_content).decode()
+        href = f'<a href="data:file/octet-stream;base64,{b64}" download="{filename}">Download {filename}</a>'
+        return href
+
+    @staticmethod
+    def render_source_links(sources):
+        if not sources:
+            return
+        shown = set()  # Deduplicate only within this call
+        st.markdown("#### 📎 Sources")
+        for source in sources:
+            doc_id = source.get("id")
+            filename = source.get("name", "Untitled")
+            if isinstance(filename, list):
+                filename = " ".join(filename)
+
+            # Only skip if this filename has already been shown *in this call*
+            if filename in shown:
+                continue
+            shown.add(filename)
+
+            # ✅ Stable, deterministic keys
+            preview_key = f"preview_btn_{doc_id}"
+            download_button_key = f"download_btn_{doc_id}"
+            download_file_key = f"download_file_btn_{doc_id}"
+
+            if st.button(f"🔍 Προεπισκόπηση {filename}", key=preview_key):
+                st.session_state.preview_doc = doc_id
+                st.session_state.preview_filename = filename
+                st.session_state.preview_index = source.get("index")
+                st.rerun()
+
+            with st.expander(f"📎 Λήψη αρχείου: {filename}", expanded=False):
+                if st.button("⬇️ Κατέβασε τώρα", key=download_button_key):
+                    index = source.get("index")
+                    file_content, true_filename = get_file_from_elastic(doc_id, index=index)
+                    st.download_button(
+                        label=f"📄 Λήψη {true_filename}",
+                        data=file_content,
+                        file_name=true_filename,
+                        mime="application/octet-stream",
+                        key=download_file_key
+                    )
 
     def extract_text_from_pdf(self, file_path):
         text = ""

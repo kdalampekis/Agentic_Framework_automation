@@ -1,3 +1,5 @@
+from typing import Any
+
 from ibm_watsonx_ai.foundation_models import Model
 from modules.prompt_utils import build_prompt
 from modules.rag_pipeline import RAGPipeline
@@ -84,7 +86,7 @@ class AssistantAgent:
             target_indexes=self.retrieval_cfg.get("target_indexes", [self.vector_index])
         )
 
-    def query(self, user_input: str) -> str:
+    def query(self, user_input: str) -> tuple[Any, list[dict[str, str | None | Any]]]:
         chat_history = st.session_state.get("chat_history", [])
         previous_turns = "\n".join([
             f"User: {msg['content']}" if msg['role'] == 'user' else f"Assistant: {msg['content']}"
@@ -95,6 +97,26 @@ class AssistantAgent:
 
         chunks = self.pipeline.search(user_input, self.embedder)
         reranked = self.pipeline.rerank_results(chunks)
+
+        # Step 2: Extract top sources
+        sources = []
+        seen_ids = set()
+        for c in reranked[:5]:
+            meta = c.get("metadata", {})
+            doc_id = meta.get("doc_id")
+            filename = meta.get("title", "Document")
+            source_index = meta.get("source_index")
+
+            if doc_id and doc_id not in seen_ids:
+                seen_ids.add(doc_id)
+                sources.append({
+                    "id": doc_id,
+                    "name": filename,
+                    "index": source_index  # 👈 Add index here
+
+                })
+
+        # Step 3: Prepare the final context
         context = "\n---\n".join([c["text"] for c in reranked[:5]])
 
         if self.assistant_intro:
@@ -127,8 +149,9 @@ class AssistantAgent:
             comment="",
             user_role=self.access_level
         )
+        print("[DEBUG] Extracted sources from reranked chunks:", sources)
 
-        return full_response
+        return full_response, sources
 
 
 def create_agent() -> AssistantAgent:

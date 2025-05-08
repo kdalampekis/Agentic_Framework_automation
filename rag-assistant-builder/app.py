@@ -1,3 +1,5 @@
+import base64
+import os
 import streamlit as st
 from dotenv import load_dotenv
 from modules import (
@@ -8,6 +10,7 @@ from modules import (
     model_config,
     retrieval_config,
 )
+from modules.es_client import get_file_from_elastic
 from openapi_generation import openapi_config as openapi_module
 from modules.auth import (
     init_auth_db, authenticate_user, register_user,
@@ -19,6 +22,8 @@ from modules.assistant_agent import create_agent
 from modules.auth import get_user_logo_file, get_user_background
 import sqlite3
 from modules.config import default_assistant_config
+from modules.file_handler import FileHandler
+
 
 # --- Setup ---
 st.set_page_config(page_title="Agent Platform", page_icon="🤖", layout="wide")
@@ -76,7 +81,7 @@ page = st.sidebar.radio("Navigate", [
     "🧠 Model Settings",
     "💬 Chat Assistant",
     "📦 Export Assistant Bundles",
-    "📊 Admin Dashboard" if st.session_state.get("user_access_level") == "admin" else ""
+    "📊 Admin Dashboard" if st.session_state.get("user_access_level") == "admin" else "",
     "🤖 Agent Platform"
 ])
 
@@ -131,11 +136,9 @@ elif page == "💬 Chat Assistant":
         st.session_state.agent = create_agent()
         log_event(user_id, "assistant_created", f"Agent initialized with model {st.session_state.get('gen_model_id')}")
 
-    # Ensure chat history exists
     if "chat_history" not in st.session_state:
         st.session_state.chat_history = []
 
-    # Ask new question
     user_input = st.chat_input("Ask me anything...")
     if user_input:
         st.session_state.chat_history.append({"role": "user", "content": user_input})
@@ -144,18 +147,62 @@ elif page == "💬 Chat Assistant":
 
         with st.spinner("🤖 Generating response..."):
             try:
-                final_answer = st.session_state.agent.query(user_input)
+                final_answer, sources = st.session_state.agent.query(user_input)
             except Exception as e:
                 final_answer = f"⚠️ Assistant error: {str(e)}"
+                sources = []  # 👈 Add this
 
-        st.session_state.chat_history.append({"role": "assistant", "content": final_answer})
+        st.session_state.chat_history.append({
+            "role": "assistant",
+            "content": final_answer,
+            "sources": sources  # 👈 Ensure this is passed
+        })
+
         save_chat_history(user_id=user_id, role="assistant", message=final_answer)
         log_event(user_id, "response_generated", final_answer[:200])
 
     if "feedback_given" not in st.session_state:
         st.session_state.feedback_given = set()
 
-    # Render chat history
+    if st.session_state.get("preview_doc") and st.session_state.get("preview_index"):
+        col1, col2 = st.columns([8, 2])
+        with col1:
+            st.markdown(f"### 📄 Προεπισκόπηση: {st.session_state.get('preview_filename', 'Αρχείο')}")
+        with col2:
+            if st.button("❌ Κλείσιμο προεπισκόπησης", key="close_preview"):
+                st.session_state.preview_doc = None
+                st.session_state.preview_index = None
+                st.session_state.preview_filename = None
+                st.rerun()
+
+        try:
+            file_content, filename = get_file_from_elastic(
+                st.session_state.preview_doc,
+                index=st.session_state.preview_index
+            )
+
+            # Limit preview for large files
+            if len(file_content) > 2_000_000:
+                st.warning("⚠️ Το αρχείο είναι πολύ μεγάλο για απευθείας προβολή. Κατεβάστε το παρακάτω.")
+                FileHandler.download_file(st.session_state.preview_doc)
+                st.stop()
+
+            ext = os.path.splitext(filename)[1].lower()
+            if ext == ".pdf":
+                b64 = base64.b64encode(file_content).decode("utf-8")
+                st.markdown(
+                    f'<iframe src="data:application/pdf;base64,{b64}" width="700" height="1000"></iframe>',
+                    unsafe_allow_html=True)
+            elif ext in [".png", ".jpg", ".jpeg"]:
+                st.image(file_content)
+            elif ext == ".txt":
+                st.text_area("File Content", file_content.decode("utf-8"), height=300)
+            else:
+                st.info("⚠️ Preview not supported for this file type.")
+
+        except Exception as e:
+            st.error(f"❌ Failed to preview file: {e}")
+
     for i in range(0, len(st.session_state.chat_history), 2):
         user_msg = st.session_state.chat_history[i]
         assistant_msg = st.session_state.chat_history[i + 1] if i + 1 < len(st.session_state.chat_history) else None
@@ -166,20 +213,26 @@ elif page == "💬 Chat Assistant":
         if assistant_msg and assistant_msg["role"] == "assistant":
             font_style = st.session_state.get("font_style", "Sans-serif")
             font_color = st.session_state.get("#000000")
-
             st.markdown(f"""
-                <div style='padding:10px; background-color: #f0f0f0; border-radius:10px;
-                            color:{font_color}; font-family:{font_style};'>
+                <div style='padding:10px; background-color: #f0f0f0; border-radius:10px; color:{font_color}; font-family:{font_style};'>
                     {assistant_msg["content"]}
                 </div>
             """, unsafe_allow_html=True)
 
-            # Show feedback only if not submitted already
             question_key = user_msg["content"]
             if question_key not in st.session_state.feedback_given:
-                submitted = chat_feedback.render_feedback(question_key, assistant_msg["content"])
-                if submitted:
-                    st.session_state.feedback_given.add(question_key)
+                with st.expander("📝 Give Feedback"):
+                    submitted = chat_feedback.render_feedback(question_key, assistant_msg["content"])
+                    if submitted:
+                        st.session_state.feedback_given.add(question_key)
+
+
+            # 🔗 Show source links
+            sources = assistant_msg.get("sources", [])
+            if sources:
+                FileHandler.render_source_links(sources)
+
+
 
 elif page == "🤖 Agent Platform":
     openapi_module.render()
@@ -195,5 +248,3 @@ elif page == "📊 Admin Dashboard":
     for r in c.fetchall():
         st.write(f"👤 **{r[1]}** | 📧 {r[2]} | 🛡️ {r[3]} | 🕒 {r[4]}")
     conn.close()
-
-
