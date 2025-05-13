@@ -13,22 +13,27 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 });
 
-// Capture request body (GET and POST only)
+// 🧠 Helper to get timestamp
+function getCurrentTimestamp() {
+  return new Date().toISOString();
+}
+
+// --- Capture request body ---
 chrome.webRequest.onBeforeRequest.addListener(
-  function(details) {
+  function (details) {
     if (!isRecording) return;
 
-    const method = details.method;
-    const initiator = details.initiatorType || "";
+    const { method, initiator, requestId, url } = details;
 
     if (!ALLOWED_METHODS.includes(method)) return;
-    if (DISALLOWED_INITIATORS.includes(initiator)) return;
+    if (DISALLOWED_INITIATORS.includes(initiator || "")) return;
 
-    const requestId = details.requestId;
     const request = {
       method,
-      url: details.url,
-      requestBody: {}
+      url,
+      timestamp: getCurrentTimestamp(),
+      initiator,
+      requestBody: {},
     };
 
     if (details.requestBody?.raw?.[0]?.bytes) {
@@ -48,22 +53,22 @@ chrome.webRequest.onBeforeRequest.addListener(
   ["requestBody"]
 );
 
-// Capture headers (GET and POST only)
+// --- Capture request headers ---
 chrome.webRequest.onBeforeSendHeaders.addListener(
-  function(details) {
+  function (details) {
     if (!isRecording) return;
 
-    const method = details.method;
-    const initiator = details.initiatorType || "";
+    const { method, initiator, requestId, url } = details;
 
     if (!ALLOWED_METHODS.includes(method)) return;
-    if (DISALLOWED_INITIATORS.includes(initiator)) return;
+    if (DISALLOWED_INITIATORS.includes(initiator || "")) return;
 
-    const requestId = details.requestId;
     const request = capturedRequestsMap[requestId] || {
       method,
-      url: details.url,
-      requestBody: {}
+      url,
+      timestamp: getCurrentTimestamp(),
+      initiator,
+      requestBody: {},
     };
 
     request.headers = {};
@@ -71,13 +76,11 @@ chrome.webRequest.onBeforeSendHeaders.addListener(
       request.headers[header.name] = header.value;
     }
 
-    // Save to storage
     chrome.storage.local.get("capturedRequests", ({ capturedRequests = [] }) => {
       capturedRequests.push(request);
       chrome.storage.local.set({ capturedRequests });
     });
 
-    // Clean up memory
     delete capturedRequestsMap[requestId];
   },
   { urls: ["<all_urls>"] },

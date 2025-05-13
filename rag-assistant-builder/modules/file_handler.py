@@ -236,7 +236,7 @@ def render():
                     "https://aa4d061b-9f6a-46e1-b915-19021b33a71f.6131b73286f34215871dfad7254b4f7d.databases.appdomain.cloud:30372",
                     basic_auth=("ibm_cloud_6efa9c37_7f9c_4326_8ed3_e1ca47b609a9", "ZptH9D2ERoGTdf8K0m3pDhM5CnIEIFi8"),
                     verify_certs=False,
-                    request_timeout=60
+                    request_timeout=6000
                 )
 
                 raw_index_name = f"{st.session_state.vector_index_name}_raw"
@@ -246,6 +246,7 @@ def render():
                         st.info(f"Created index: `{index}`")
 
                 doc_id = upload_raw_file_to_elasticsearch(uploaded, es_client, index=raw_index_name)
+                print(doc_id)
                 embedder = Embedder()
                 chunks = embedder.process_document_with_link(raw_text, metadata_values, doc_id, uploaded.name)
 

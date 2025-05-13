@@ -1,3 +1,6 @@
+import os
+import tempfile
+
 import streamlit as st
 import time
 import base64
@@ -37,14 +40,22 @@ def upload_raw_file_to_elasticsearch(uploaded_file, es_client: Elasticsearch, in
     Uploads the raw uploaded file (any type) to Elasticsearch as base64.
     Returns a unique doc_id that can be used to associate chunks later.
     """
+
+    with tempfile.NamedTemporaryFile(delete=False, suffix=os.path.splitext(uploaded_file.name)[1]) as tmp:
+        uploaded_file.seek(0)
+        tmp.write(uploaded_file.read())
+        tmp_path = tmp.name
+
+    # Store full doc
+    file_bytes = open(tmp_path, "rb").read()
+    print(f"File size: {len(file_bytes)} bytes")
+    encoded_file = base64.b64encode(file_bytes).decode("utf-8")
+    filetype = mimetypes.guess_type(uploaded_file.name)[0] or "application/octet-stream"
+
     # Get filename and file type
+    uploaded_file.seek(0)
     filename = uploaded_file.name
     suffix = Path(filename).suffix.lower()
-    mimetype, _ = mimetypes.guess_type(filename)
-
-    # Read file and encode as base64
-    file_bytes = uploaded_file.read()
-    encoded_file = base64.b64encode(file_bytes).decode("utf-8")
 
     # Create clean unique ID
     base_id = slugify(Path(filename).stem)
@@ -55,7 +66,7 @@ def upload_raw_file_to_elasticsearch(uploaded_file, es_client: Elasticsearch, in
         "doc_id": doc_id,
         "filename": filename,
         "extension": suffix,
-        "filetype": mimetype or "application/octet-stream",
+        "filetype": filetype,
         "file_base64": encoded_file
     }
 

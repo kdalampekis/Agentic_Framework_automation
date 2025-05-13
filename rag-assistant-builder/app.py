@@ -155,7 +155,7 @@ elif page == "💬 Chat Assistant":
         st.session_state.chat_history.append({
             "role": "assistant",
             "content": final_answer,
-            "sources": sources  # 👈 Ensure this is passed
+            "sources": sources
         })
 
         save_chat_history(user_id=user_id, role="assistant", message=final_answer)
@@ -190,9 +190,8 @@ elif page == "💬 Chat Assistant":
             ext = os.path.splitext(filename)[1].lower()
             if ext == ".pdf":
                 b64 = base64.b64encode(file_content).decode("utf-8")
-                st.markdown(
-                    f'<iframe src="data:application/pdf;base64,{b64}" width="700" height="1000"></iframe>',
-                    unsafe_allow_html=True)
+                st.markdown(f'<iframe src="data:application/pdf;base64,{b64}" width="700" height="1000"></iframe>',
+                            unsafe_allow_html=True)
             elif ext in [".png", ".jpg", ".jpeg"]:
                 st.image(file_content)
             elif ext == ".txt":
