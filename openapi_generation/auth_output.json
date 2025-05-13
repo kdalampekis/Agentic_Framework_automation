@@ -1,0 +1,16 @@
+{
+  "cookies": [
+    {
+      "name": "__Host-GAPS",
+      "value": "1:-P6hD8gOejHbTDiFW7tcce07xFYZNg:wHhqzcxJDsrdl7ix",
+      "domain": "accounts.google.com",
+      "path": "/",
+      "expires": 1781692038.224807,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "localStorage": {},
+  "sessionStorage": {}
+}
